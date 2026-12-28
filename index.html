@@ -751,6 +751,49 @@ body.sidebar-collapsed .side-bottom .nav-icon { white-space: nowrap; border-radi
 body.is-moving-box, body.is-moving-box * { cursor: grabbing !important; user-select: none !important; }
 body.is-resizing-box, body.is-resizing-box * { cursor: nwse-resize !important; user-select: none !important; }
 
+/* skill level + letter picker */
+.skill-range { align-items: center; }
+.skill-ticks { display: flex; justify-content: space-between; gap: 6px; color: var(--muted); font-size: 11px; margin-top: 4px; }
+.letter-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.letter-picker button {
+  width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--key-bg); color: var(--text); font-weight: 700; cursor: pointer;
+}
+.letter-picker button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.letter-picker-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+/* adventure / richer game mode */
+.adventure-panel {
+  margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--panel); display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start;
+}
+.adventure-panel[hidden] { display: none !important; }
+.adventure-art { width: 72px; height: 72px; image-rendering: pixelated; border-radius: 6px; background: #1b2430; }
+.adventure-kicker { font-size: 11px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.adventure-title { font-weight: 700; margin: 2px 0 4px; }
+.adventure-text { font-size: 13px; color: var(--text); margin: 0 0 8px; }
+.adventure-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.adventure-map { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.adventure-map span { font-size: 11px; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.adventure-map span.here { border-color: var(--accent); color: var(--accent); }
+.adventure-map span.done { border-color: var(--good); color: var(--good); }
+.boss-banner {
+  margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--bad);
+  background: var(--bad-bg); color: var(--text); font-size: 13px;
+}
+.boss-banner[hidden] { display: none !important; }
+body.focus-mode .adventure-panel, body.focus-mode .boss-banner { display: none !important; }
+
+/* terminal tutorial */
+.term-tutor {
+  margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+}
+.term-tutor[hidden] { display: none !important; }
+.term-tutor h3 { margin: 0 0 6px; font-size: 15px; }
+.term-tutor p { margin: 0 0 8px; font-size: 13px; }
+.term-tutor code { font-family: var(--mono); }
+.term-tutor .tutor-progress { color: var(--muted); font-size: 12px; }
+
 /* ---------- v8: progression ---------- */
 .game-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .game-progress { margin-top: 10px; }
@@ -1852,6 +1895,36 @@ body[data-view="terminal"] .content main { max-width: 1440px; }
       </div>
     </div>
 
+    <div class="panel" id="skillPanel">
+      <h2>Skill Level &amp; Letters</h2>
+      <div class="settings-grid">
+        <div class="field span2">
+          <label for="sSkill">How well do you already type?</label>
+          <div class="range-row skill-range">
+            <input type="range" id="sSkill" min="0" max="4" step="1" value="0">
+            <output id="sSkillOut">Beginner</output>
+          </div>
+          <div class="skill-ticks" aria-hidden="true">
+            <span>Beginner</span><span>Intermediate</span><span>Knows all letters</span><span>Proficient</span><span>Advanced</span>
+          </div>
+          <div class="hint" id="sSkillHint">Beginner matches the original trainer: start with six letters and unlock the rest as your speed grows.</div>
+        </div>
+        <div class="field span2">
+          <label class="switch"><input type="checkbox" id="sManualLetters"> Choose letters myself</label>
+          <div class="hint">Turn this on to pick exactly which letters appear in adaptive practice. Your lesson history and key stats stay saved.</div>
+          <div class="letter-picker" id="letterPicker" hidden></div>
+          <div class="letter-picker-actions" id="letterPickerActions" hidden>
+            <button type="button" class="btn" id="btnLettersAll">Unlock all letters</button>
+            <button type="button" class="btn" id="btnLettersHome">Home row only</button>
+          </div>
+        </div>
+        <div class="field span2">
+          <div class="hint">Touch typing usually teaches the number row last. Numbers stay optional: turn on <b>Numbers (0–9)</b> below when you want that final stage. Capitals and punctuation unlock with the higher skill levels, and you can still toggle them yourself.</div>
+        </div>
+      </div>
+    </div>
+
+
     <div class="panel">
       <h2>Text Modifiers</h2>
       <div class="settings-grid">
@@ -2002,12 +2075,22 @@ body[data-view="terminal"] .content main { max-width: 1440px; }
       </div>
     </div>
 
+    <div class="panel" id="terminalLearnPanel">
+      <h2>Terminal</h2>
+      <div class="settings-grid">
+        <div class="field span2">
+          <label class="switch"><input type="checkbox" id="sLearnTerminal"> Learn the terminal</label>
+          <div class="hint">Off by default. Adds a step-by-step tutorial on the Terminal tab that teaches real commands such as pwd, ls, cd, grep, pipes, and git status. The terminal stays simulated and offline.</div>
+        </div>
+      </div>
+    </div>
+
     <div class="panel" id="midiPanel">
       <h2>MIDI Music (WPM-Reactive)</h2>
       <div class="settings-grid">
         <div class="field">
           <label class="switch"><input type="checkbox" id="sMidiEnabled"> Enable MIDI Music</label>
-          <div class="hint">Off by default. Plays multi-instrument General MIDI music whose tempo dynamically speeds up and slows down to your live typing WPM.</div>
+          <div class="hint">On by default. Plays Gymnopédie No. 1, whose tempo follows your live typing WPM. Music starts after your first keypress so the browser can allow audio.</div>
         </div>
         <div class="field">
           <label for="sMidiSong">Song / Genre</label>
@@ -2190,7 +2273,7 @@ body[data-view="terminal"] .content main { max-width: 1440px; }
 <li><b>Moonlight Sonata</b> — Romantic. Composer: Ludwig van Beethoven. MIDI: Mutopia Project (typesetter Stewart Holmes). License: <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>. Source: Mutopia Project, <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276" target="_blank" rel="noopener">https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276</a>. Original MIDI file (also hosted on Wikimedia Commons) embedded.</li>
 <li><b>Invention No. 1</b> — Baroque. Composer: Johann Sebastian Bach. MIDI: Mutopia Project (typesetter jeff covey). License: <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Source: Mutopia Project, <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=40" target="_blank" rel="noopener">https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=40</a>. Original MIDI file (also hosted on Wikimedia Commons) embedded.</li>
 <li><b>Minuet in G</b> — Baroque. Composer: Johann Sebastian Bach (attr.). MIDI: Mutopia Project (Allen Garvin). License: Public Domain. Source: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Bach_-_Minuet_in_G_Major.mid" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Bach_-_Minuet_in_G_Major.mid</a>. Original MIDI file embedded.</li>
-<li><b>Gymnopédie No. 1</b> — Impressionist. Composer: Erik Satie. MIDI: Hyacinth. License: Public Domain. Source: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_1_first_eight_bars.mid" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_1_first_eight_bars.mid</a>. First eight bars.</li>
+<li><b>Gymnopédie No. 1</b> — Impressionist. Composer: Erik Satie. MIDI: Mutopia Project (Evin Robertson). License: Public Domain. Source: Mutopia Project, <a href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37" target="_blank" rel="noopener">https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37</a>. Full public-domain MIDI file embedded. This is the default song.</li>
 <li><b>Ogive No. 1</b> — Impressionist. Composer: Erik Satie. MIDI: David Cooke. License: Public Domain. Source: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Erik_Satie_-_Ogive_No.1.mid" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Erik_Satie_-_Ogive_No.1.mid</a>. Original MIDI file embedded.</li>
 <li><b>Mazurka Op. 6 No. 1</b> — Romantic. Composer: Frédéric Chopin. MIDI: Michael Bednarek. License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Source: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Chopin,_Mazurkas,_Op._6,_No._1.mid" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Chopin,_Mazurkas,_Op._6,_No._1.mid</a>. Original MIDI file embedded.</li>
 <li><b>Scarborough Fair</b> — Folk. Composer: Traditional English. MIDI: Peter Gerloff (Rabanus Flavus). License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Source: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Scarborough_Fair_(ballad).mid" target="_blank" rel="noopener">https://commons.wikimedia.org/wiki/File:Scarborough_Fair_(ballad).mid</a>. Original MIDI file embedded.</li>
@@ -2510,6 +2593,424 @@ body[data-view="terminal"] .content main { max-width: 1440px; }
 <li><b>Ubuntu terminal purple</b> — Color palette inspiration. Author: Canonical and GNOME Terminal contributors. License: <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a>. Source: <a href="https://github.com/ubuntu/yaru" target="_blank" rel="noopener">https://github.com/ubuntu/yaru</a>.</li>
 </ul>
       <h3>License Texts</h3>
+<details class="license-text"><summary>Creative Commons Attribution 4.0 (Mechvibes keyboard packs and other CC BY 4.0 assets)</summary><pre>Built-in sound packs
+
+Everything in this folder (the keyboard packs in keyboard/ and the mouse packs
+in mouse/: their sounds, images and config files) was recorded and made by the
+Mechvibes maintainer, Hai Nguyen.
+
+Copyright (c) Hai Nguyen. Licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may use, share and adapt these sounds and images for any purpose, including
+commercially, as long as you give credit. Please credit them as:
+
+    Keyboard sounds from Mechvibes (https://mechvibes.com)
+
+The Mechvibes code is licensed separately under the MIT License (see LICENSE at
+the root of the repository).
+
+The full text of the license follows.
+
+=======================================================================
+
+Attribution 4.0 International
+
+=======================================================================
+
+Creative Commons Corporation ("Creative Commons") is not a law firm and
+does not provide legal services or legal advice. Distribution of
+Creative Commons public licenses does not create a lawyer-client or
+other relationship. Creative Commons makes its licenses and related
+information available on an "as-is" basis. Creative Commons gives no
+warranties regarding its licenses, any material licensed under their
+terms and conditions, or any related information. Creative Commons
+disclaims all liability for damages resulting from their use to the
+fullest extent possible.
+
+Using Creative Commons Public Licenses
+
+Creative Commons public licenses provide a standard set of terms and
+conditions that creators and other rights holders may use to share
+original works of authorship and other material subject to copyright
+and certain other rights specified in the public license below. The
+following considerations are for informational purposes only, are not
+exhaustive, and do not form part of our licenses.
+
+     Considerations for licensors: Our public licenses are
+     intended for use by those authorized to give the public
+     permission to use material in ways otherwise restricted by
+     copyright and certain other rights. Our licenses are
+     irrevocable. Licensors should read and understand the terms
+     and conditions of the license they choose before applying it.
+     Licensors should also secure all rights necessary before
+     applying our licenses so that the public can reuse the
+     material as expected. Licensors should clearly mark any
+     material not subject to the license. This includes other CC-
+     licensed material, or material used under an exception or
+     limitation to copyright. More considerations for licensors:
+    wiki.creativecommons.org/Considerations_for_licensors
+
+     Considerations for the public: By using one of our public
+     licenses, a licensor grants the public permission to use the
+     licensed material under specified terms and conditions. If
+     the licensor's permission is not necessary for any reason--for
+     example, because of any applicable exception or limitation to
+     copyright--then that use is not regulated by the license. Our
+     licenses grant only permissions under copyright and certain
+     other rights that a licensor has authority to grant. Use of
+     the licensed material may still be restricted for other
+     reasons, including because others have copyright or other
+     rights in the material. A licensor may make special requests,
+     such as asking that all changes be marked or described.
+     Although not required by our licenses, you are encouraged to
+     respect those requests where reasonable. More considerations
+     for the public:
+    wiki.creativecommons.org/Considerations_for_licensees
+
+=======================================================================
+
+Creative Commons Attribution 4.0 International Public License
+
+By exercising the Licensed Rights (defined below), You accept and agree
+to be bound by the terms and conditions of this Creative Commons
+Attribution 4.0 International Public License ("Public License"). To the
+extent this Public License may be interpreted as a contract, You are
+granted the Licensed Rights in consideration of Your acceptance of
+these terms and conditions, and the Licensor grants You such rights in
+consideration of benefits the Licensor receives from making the
+Licensed Material available under these terms and conditions.
+
+
+Section 1 -- Definitions.
+
+  a. Adapted Material means material subject to Copyright and Similar
+     Rights that is derived from or based upon the Licensed Material
+     and in which the Licensed Material is translated, altered,
+     arranged, transformed, or otherwise modified in a manner requiring
+     permission under the Copyright and Similar Rights held by the
+     Licensor. For purposes of this Public License, where the Licensed
+     Material is a musical work, performance, or sound recording,
+     Adapted Material is always produced where the Licensed Material is
+     synched in timed relation with a moving image.
+
+  b. Adapter's License means the license You apply to Your Copyright
+     and Similar Rights in Your contributions to Adapted Material in
+     accordance with the terms and conditions of this Public License.
+
+  c. Copyright and Similar Rights means copyright and/or similar rights
+     closely related to copyright including, without limitation,
+     performance, broadcast, sound recording, and Sui Generis Database
+     Rights, without regard to how the rights are labeled or
+     categorized. For purposes of this Public License, the rights
+     specified in Section 2(b)(1)-(2) are not Copyright and Similar
+     Rights.
+
+  d. Effective Technological Measures means those measures that, in the
+     absence of proper authority, may not be circumvented under laws
+     fulfilling obligations under Article 11 of the WIPO Copyright
+     Treaty adopted on December 20, 1996, and/or similar international
+     agreements.
+
+  e. Exceptions and Limitations means fair use, fair dealing, and/or
+     any other exception or limitation to Copyright and Similar Rights
+     that applies to Your use of the Licensed Material.
+
+  f. Licensed Material means the artistic or literary work, database,
+     or other material to which the Licensor applied this Public
+     License.
+
+  g. Licensed Rights means the rights granted to You subject to the
+     terms and conditions of this Public License, which are limited to
+     all Copyright and Similar Rights that apply to Your use of the
+     Licensed Material and that the Licensor has authority to license.
+
+  h. Licensor means the individual(s) or entity(ies) granting rights
+     under this Public License.
+
+  i. Share means to provide material to the public by any means or
+     process that requires permission under the Licensed Rights, such
+     as reproduction, public display, public performance, distribution,
+     dissemination, communication, or importation, and to make material
+     available to the public including in ways that members of the
+     public may access the material from a place and at a time
+     individually chosen by them.
+
+  j. Sui Generis Database Rights means rights other than copyright
+     resulting from Directive 96/9/EC of the European Parliament and of
+     the Council of 11 March 1996 on the legal protection of databases,
+     as amended and/or succeeded, as well as other essentially
+     equivalent rights anywhere in the world.
+
+  k. You means the individual or entity exercising the Licensed Rights
+     under this Public License. Your has a corresponding meaning.
+
+
+Section 2 -- Scope.
+
+  a. License grant.
+
+       1. Subject to the terms and conditions of this Public License,
+          the Licensor hereby grants You a worldwide, royalty-free,
+          non-sublicensable, non-exclusive, irrevocable license to
+          exercise the Licensed Rights in the Licensed Material to:
+
+            a. reproduce and Share the Licensed Material, in whole or
+               in part; and
+
+            b. produce, reproduce, and Share Adapted Material.
+
+       2. Exceptions and Limitations. For the avoidance of doubt, where
+          Exceptions and Limitations apply to Your use, this Public
+          License does not apply, and You do not need to comply with
+          its terms and conditions.
+
+       3. Term. The term of this Public License is specified in Section
+          6(a).
+
+       4. Media and formats; technical modifications allowed. The
+          Licensor authorizes You to exercise the Licensed Rights in
+          all media and formats whether now known or hereafter created,
+          and to make technical modifications necessary to do so. The
+          Licensor waives and/or agrees not to assert any right or
+          authority to forbid You from making technical modifications
+          necessary to exercise the Licensed Rights, including
+          technical modifications necessary to circumvent Effective
+          Technological Measures. For purposes of this Public License,
+          simply making modifications authorized by this Section 2(a)
+          (4) never produces Adapted Material.
+
+       5. Downstream recipients.
+
+            a. Offer from the Licensor -- Licensed Material. Every
+               recipient of the Licensed Material automatically
+               receives an offer from the Licensor to exercise the
+               Licensed Rights under the terms and conditions of this
+               Public License.
+
+            b. No downstream restrictions. You may not offer or impose
+               any additional or different terms or conditions on, or
+               apply any Effective Technological Measures to, the
+               Licensed Material if doing so restricts exercise of the
+               Licensed Rights by any recipient of the Licensed
+               Material.
+
+       6. No endorsement. Nothing in this Public License constitutes or
+          may be construed as permission to assert or imply that You
+          are, or that Your use of the Licensed Material is, connected
+          with, or sponsored, endorsed, or granted official status by,
+          the Licensor or others designated to receive attribution as
+          provided in Section 3(a)(1)(A)(i).
+
+  b. Other rights.
+
+       1. Moral rights, such as the right of integrity, are not
+          licensed under this Public License, nor are publicity,
+          privacy, and/or other similar personality rights; however, to
+          the extent possible, the Licensor waives and/or agrees not to
+          assert any such rights held by the Licensor to the limited
+          extent necessary to allow You to exercise the Licensed
+          Rights, but not otherwise.
+
+       2. Patent and trademark rights are not licensed under this
+          Public License.
+
+       3. To the extent possible, the Licensor waives any right to
+          collect royalties from You for the exercise of the Licensed
+          Rights, whether directly or through a collecting society
+          under any voluntary or waivable statutory or compulsory
+          licensing scheme. In all other cases the Licensor expressly
+          reserves any right to collect such royalties.
+
+
+Section 3 -- License Conditions.
+
+Your exercise of the Licensed Rights is expressly made subject to the
+following conditions.
+
+  a. Attribution.
+
+       1. If You Share the Licensed Material (including in modified
+          form), You must:
+
+            a. retain the following if it is supplied by the Licensor
+               with the Licensed Material:
+
+                 i. identification of the creator(s) of the Licensed
+                    Material and any others designated to receive
+                    attribution, in any reasonable manner requested by
+                    the Licensor (including by pseudonym if
+                    designated);
+
+                ii. a copyright notice;
+
+               iii. a notice that refers to this Public License;
+
+                iv. a notice that refers to the disclaimer of
+                    warranties;
+
+                 v. a URI or hyperlink to the Licensed Material to the
+                    extent reasonably practicable;
+
+            b. indicate if You modified the Licensed Material and
+               retain an indication of any previous modifications; and
+
+            c. indicate the Licensed Material is licensed under this
+               Public License, and include the text of, or the URI or
+               hyperlink to, this Public License.
+
+       2. You may satisfy the conditions in Section 3(a)(1) in any
+          reasonable manner based on the medium, means, and context in
+          which You Share the Licensed Material. For example, it may be
+          reasonable to satisfy the conditions by providing a URI or
+          hyperlink to a resource that includes the required
+          information.
+
+       3. If requested by the Licensor, You must remove any of the
+          information required by Section 3(a)(1)(A) to the extent
+          reasonably practicable.
+
+       4. If You Share Adapted Material You produce, the Adapter's
+          License You apply must not prevent recipients of the Adapted
+          Material from complying with this Public License.
+
+
+Section 4 -- Sui Generis Database Rights.
+
+Where the Licensed Rights include Sui Generis Database Rights that
+apply to Your use of the Licensed Material:
+
+  a. for the avoidance of doubt, Section 2(a)(1) grants You the right
+     to extract, reuse, reproduce, and Share all or a substantial
+     portion of the contents of the database;
+
+  b. if You include all or a substantial portion of the database
+     contents in a database in which You have Sui Generis Database
+     Rights, then the database in which You have Sui Generis Database
+     Rights (but not its individual contents) is Adapted Material; and
+
+  c. You must comply with the conditions in Section 3(a) if You Share
+     all or a substantial portion of the contents of the database.
+
+For the avoidance of doubt, this Section 4 supplements and does not
+replace Your obligations under this Public License where the Licensed
+Rights include other Copyright and Similar Rights.
+
+
+Section 5 -- Disclaimer of Warranties and Limitation of Liability.
+
+  a. UNLESS OTHERWISE SEPARATELY UNDERTAKEN BY THE LICENSOR, TO THE
+     EXTENT POSSIBLE, THE LICENSOR OFFERS THE LICENSED MATERIAL AS-IS
+     AND AS-AVAILABLE, AND MAKES NO REPRESENTATIONS OR WARRANTIES OF
+     ANY KIND CONCERNING THE LICENSED MATERIAL, WHETHER EXPRESS,
+     IMPLIED, STATUTORY, OR OTHER. THIS INCLUDES, WITHOUT LIMITATION,
+     WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, ABSENCE OF LATENT OR OTHER DEFECTS,
+     ACCURACY, OR THE PRESENCE OR ABSENCE OF ERRORS, WHETHER OR NOT
+     KNOWN OR DISCOVERABLE. WHERE DISCLAIMERS OF WARRANTIES ARE NOT
+     ALLOWED IN FULL OR IN PART, THIS DISCLAIMER MAY NOT APPLY TO YOU.
+
+  b. TO THE EXTENT POSSIBLE, IN NO EVENT WILL THE LICENSOR BE LIABLE
+     TO YOU ON ANY LEGAL THEORY (INCLUDING, WITHOUT LIMITATION,
+     NEGLIGENCE) OR OTHERWISE FOR ANY DIRECT, SPECIAL, INDIRECT,
+     INCIDENTAL, CONSEQUENTIAL, PUNITIVE, EXEMPLARY, OR OTHER LOSSES,
+     COSTS, EXPENSES, OR DAMAGES ARISING OUT OF THIS PUBLIC LICENSE OR
+     USE OF THE LICENSED MATERIAL, EVEN IF THE LICENSOR HAS BEEN
+     ADVISED OF THE POSSIBILITY OF SUCH LOSSES, COSTS, EXPENSES, OR
+     DAMAGES. WHERE A LIMITATION OF LIABILITY IS NOT ALLOWED IN FULL OR
+     IN PART, THIS LIMITATION MAY NOT APPLY TO YOU.
+
+  c. The disclaimer of warranties and limitation of liability provided
+     above shall be interpreted in a manner that, to the extent
+     possible, most closely approximates an absolute disclaimer and
+     waiver of all liability.
+
+
+Section 6 -- Term and Termination.
+
+  a. This Public License applies for the term of the Copyright and
+     Similar Rights licensed here. However, if You fail to comply with
+     this Public License, then Your rights under this Public License
+     terminate automatically.
+
+  b. Where Your right to use the Licensed Material has terminated under
+     Section 6(a), it reinstates:
+
+       1. automatically as of the date the violation is cured, provided
+          it is cured within 30 days of Your discovery of the
+          violation; or
+
+       2. upon express reinstatement by the Licensor.
+
+     For the avoidance of doubt, this Section 6(b) does not affect any
+     right the Licensor may have to seek remedies for Your violations
+     of this Public License.
+
+  c. For the avoidance of doubt, the Licensor may also offer the
+     Licensed Material under separate terms or conditions or stop
+     distributing the Licensed Material at any time; however, doing so
+     will not terminate this Public License.
+
+  d. Sections 1, 5, 6, 7, and 8 survive termination of this Public
+     License.
+
+
+Section 7 -- Other Terms and Conditions.
+
+  a. The Licensor shall not be bound by any additional or different
+     terms or conditions communicated by You unless expressly agreed.
+
+  b. Any arrangements, understandings, or agreements regarding the
+     Licensed Material not stated herein are separate from and
+     independent of the terms and conditions of this Public License.
+
+
+Section 8 -- Interpretation.
+
+  a. For the avoidance of doubt, this Public License does not, and
+     shall not be interpreted to, reduce, limit, restrict, or impose
+     conditions on any use of the Licensed Material that could lawfully
+     be made without permission under this Public License.
+
+  b. To the extent possible, if any provision of this Public License is
+     deemed unenforceable, it shall be automatically reformed to the
+     minimum extent necessary to make it enforceable. If the provision
+     cannot be reformed, it shall be severed from this Public License
+     without affecting the enforceability of the remaining terms and
+     conditions.
+
+  c. No term or condition of this Public License will be waived and no
+     failure to comply consented to unless expressly agreed to by the
+     Licensor.
+
+  d. Nothing in this Public License constitutes or may be interpreted
+     as a limitation upon, or waiver of, any privileges and immunities
+     that apply to the Licensor or You, including from the legal
+     processes of any jurisdiction or authority.
+
+
+=======================================================================
+
+Creative Commons is not a party to its public
+licenses. Notwithstanding, Creative Commons may elect to apply one of
+its public licenses to material it publishes and in those instances
+will be considered the “Licensor.” The text of the Creative Commons
+public licenses is dedicated to the public domain under the CC0 Public
+Domain Dedication. Except for the limited purpose of indicating that
+material is shared under a Creative Commons public license or as
+otherwise permitted by the Creative Commons policies published at
+creativecommons.org/policies, Creative Commons does not authorize the
+use of the trademark "Creative Commons" or any other trademark or logo
+of Creative Commons without its prior written consent including,
+without limitation, in connection with any unauthorized modifications
+to any of its public licenses or any other arrangements,
+understandings, or agreements concerning use of licensed material. For
+the avoidance of doubt, this paragraph does not form part of the
+public licenses.
+
+Creative Commons may be contacted at creativecommons.org.
+
+</pre></details>
 <details class="license-text"><summary>MIT License (Clatterfox&#x27;s own code)</summary><pre>MIT License
 
 Copyright (c) 2026 Travis Finnemore
@@ -4239,8 +4740,15 @@ THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
     </div>
     <div class="panel">
       <h2>How Guided Practice Works</h2>
-      <p>Guided practice starts with six letters (<kbd>E</kbd> <kbd>N</kbd> <kbd>I</kbd> <kbd>T</kbd> <kbd>R</kbd> <kbd>L</kbd>) and generates real English words from the letters you have unlocked. The <b>Current key</b> is your weakest unlocked letter, and lessons emphasize words containing it. When every unlocked letter reaches your target speed, the next letter unlocks, in the order E N I T R L S A U O D Y C H G M P B K V W F Z X Q J.</p>
+      <p>On the Beginner skill level, guided practice starts with six letters (<kbd>E</kbd> <kbd>N</kbd> <kbd>I</kbd> <kbd>T</kbd> <kbd>R</kbd> <kbd>L</kbd>) and generates real English words from the letters you have unlocked. Higher skill levels in Settings start with more letters, or with every letter already available. You can also pick letters yourself. The <b>Current key</b> is your weakest unlocked letter, and lessons emphasize words containing it. When every unlocked letter reaches your target speed, the next letter unlocks, in the order E N I T R L S A U O D Y C H G M P B K V W F Z X Q J. After every letter is available, training can move on to capital letters, then punctuation. The number row is the last optional stage.</p>
       <p>Lessons flow straight into the next one, so you can keep typing without interruptions. If you pause for too long mid-lesson, the lesson resets to the start of the current words so a break never lowers your speed (change the delay in Settings).</p>
+    </div>
+    <div class="panel">
+      <h2>How Speed and Accuracy Are Measured</h2>
+      <p>Timing starts on the first keystroke of a lesson or test. A word is five characters, including spaces. <b>WPM</b> is <code>(correct characters / 5) / minutes</code>. Correct characters are the characters that currently match the lesson text, including characters you fixed after a mistake.</p>
+      <p><b>Accuracy</b> is <code>correct keystrokes / total keystrokes</code>. A wrong key counts as an error even if you later correct it with Backspace. Backspace itself is not counted as an extra error.</p>
+      <p><b>Raw WPM</b> on typing tests uses every typed character, including mistakes: <code>(typed characters / 5) / minutes</code>.</p>
+      <p>Pauses longer than 5 seconds are treated as idle time and are left out of Practice WPM and word-count tests, so stepping away does not drag the score down. Timed tests still use the clock, because the time limit is the test. A lesson ends when the last character is typed. If you stop mid-lesson for the inactivity delay in Settings, the lesson resets instead of recording a slow result.</p>
     </div>
     <div class="panel">
       <h2>Keyboard Shortcuts</h2>
@@ -5036,12 +5544,22 @@ THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
   function createModel(saved) {
     var m = {
       unlockedCount: INITIAL_COUNT,
+      unlockedSet: null,
       keys: {},
       targetWpm: 35
     };
     UNLOCK_ORDER.forEach(function (k) { m.keys[k] = freshKey(); });
     if (saved && typeof saved === "object") {
       if (saved.unlockedCount >= INITIAL_COUNT && saved.unlockedCount <= 26) m.unlockedCount = saved.unlockedCount | 0;
+      if (Array.isArray(saved.unlockedSet) && saved.unlockedSet.length) {
+        m.unlockedSet = [];
+        saved.unlockedSet.forEach(function (ch) {
+          ch = String(ch).toLowerCase();
+          if (UNLOCK_ORDER.indexOf(ch) >= 0 && m.unlockedSet.indexOf(ch) < 0) m.unlockedSet.push(ch);
+        });
+        if (m.unlockedSet.length) m.unlockedCount = m.unlockedSet.length;
+        else m.unlockedSet = null;
+      }
       if (saved.keys) {
         UNLOCK_ORDER.forEach(function (k) {
           var s = saved.keys[k];
@@ -5058,8 +5576,34 @@ THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
     return m;
   }
 
-  function unlockedLetters(m) { return UNLOCK_ORDER.slice(0, m.unlockedCount); }
+  function unlockedLetters(m) {
+    if (m && Array.isArray(m.unlockedSet) && m.unlockedSet.length) {
+      return UNLOCK_ORDER.filter(function (ch) { return m.unlockedSet.indexOf(ch) >= 0; });
+    }
+    return UNLOCK_ORDER.slice(0, m.unlockedCount);
+  }
   function isUnlocked(m, ch) { return unlockedLetters(m).indexOf(ch) >= 0; }
+  function setUnlockedSet(m, letters) {
+    var set = [];
+    (letters || []).forEach(function (ch) {
+      ch = String(ch).toLowerCase();
+      if (UNLOCK_ORDER.indexOf(ch) >= 0 && set.indexOf(ch) < 0) set.push(ch);
+    });
+    if (set.length < 2) set = UNLOCK_ORDER.slice(0, INITIAL_COUNT);
+    m.unlockedSet = set;
+    m.unlockedCount = set.length;
+  }
+  function raiseUnlockedFloor(m, count) {
+    count = Math.max(INITIAL_COUNT, Math.min(26, count | 0));
+    if (Array.isArray(m.unlockedSet) && m.unlockedSet.length) {
+      for (var i = 0; i < UNLOCK_ORDER.length && unlockedLetters(m).length < count; i++) {
+        if (m.unlockedSet.indexOf(UNLOCK_ORDER[i]) < 0) m.unlockedSet.push(UNLOCK_ORDER[i]);
+      }
+      m.unlockedCount = unlockedLetters(m).length;
+    } else if (m.unlockedCount < count) {
+      m.unlockedCount = count;
+    }
+  }
 
   function keyWpm(m, ch) {
     var k = m.keys[ch];
@@ -5124,16 +5668,25 @@ THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
 
   // Returns newly unlocked letter or null.
   function maybeUnlock(m, target) {
-    if (m.unlockedCount >= UNLOCK_ORDER.length) return null;
     if (!allMastered(m, target)) return null;
+    if (Array.isArray(m.unlockedSet) && m.unlockedSet.length) {
+      for (var i = 0; i < UNLOCK_ORDER.length; i++) {
+        if (m.unlockedSet.indexOf(UNLOCK_ORDER[i]) < 0) {
+          m.unlockedSet.push(UNLOCK_ORDER[i]);
+          m.unlockedCount = unlockedLetters(m).length;
+          return UNLOCK_ORDER[i];
+        }
+      }
+      return null;
+    }
+    if (m.unlockedCount >= UNLOCK_ORDER.length) return null;
     var next = UNLOCK_ORDER[m.unlockedCount];
     m.unlockedCount++;
     return next;
   }
 
   function keyStatus(m, ch, target, focus) {
-    var idx = UNLOCK_ORDER.indexOf(ch);
-    if (idx < 0 || idx >= m.unlockedCount) return "locked";
+    if (!isUnlocked(m, ch)) return "locked";
     var c = confidence(m, ch, target);
     if (c >= 1 && m.keys[ch].samples >= MIN_SAMPLES) return ch === focus ? "mastered focus" : "mastered";
     return ch === focus ? "learning focus" : "learning";
@@ -5147,6 +5700,8 @@ THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
     createModel: createModel,
     unlockedLetters: unlockedLetters,
     isUnlocked: isUnlocked,
+    setUnlockedSet: setUnlockedSet,
+    raiseUnlockedFloor: raiseUnlockedFloor,
     keyWpm: keyWpm,
     confidence: confidence,
     errorRate: errorRate,
@@ -7814,7 +8369,7 @@ THE AUTHOR DISCLAIMS ANY RESPONSIBILITY WITH REGARD TO THIS SOFTWARE.
   {"id": "pd-moonlight", "name": "Moonlight Sonata", "genre": "Classical", "group": "pd", "credit": "Ludwig van Beethoven, Piano Sonata No. 14 (Moonlight Sonata), 1st movement. Mutopia Project MIDI typeset by Stewart Holmes, CC BY-SA 2.5.", "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276", "b64": "TVRoZAAAAAYAAQADAYBNVHJrAAABCgD/ASdDcmVhdG9yOiBHTlUgTGlseVBvbmQgMi4wLjIgICAgICAgICAgICAA/wE6R2VuZXJhdGVkIGF1dG9tYXRpY2FsbHkgYnk6IEdOVSBMaWx5UG9uZCAyLjAuMiAgICAgICAgICAgIAD/ATxhdCBUdWUgRmViICAzIDA5OjAzOjE0IDIwMDQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAA/wFOZnJvbSBtdXNpY2FsIGRlZmluaXRpb246IC9ob21lL2NocmlzL2pvcGxpbi9tb29ubGlnaHQxLTIuMC9tb29ubGlnaHQxLmx5OjM2MjoyAP8DB1RyYWNrIDAA/y8ATVRyawAAG8AA/wMCdXAA/1EDEPRHAP8EDmFjb3VzdGljIGdyYW5kAMAAAP9YBAIBEggA/1kCCAAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDl/gQCAOUAAkD1/gQCAPUAAkEB/gQCAQEAAkDl/gQCAOUAAkD1/gQCAPUAAkEB/gQCAQEAAkDl/gQCAOUAAkD5/gQCAPkAAkEJ/gQCAQkAAkDl/gQCAOUAAkD5/gQCAPkAAkEJ/gQCAQkAAkDh/gQCAOEAAkDx/gQCAPEAAkEJ/gQCAQkAAkDh/gQCAOEAAkD1/gQCAPUAAkEB/gQCAQEAAkDh/gQCAOEAAkD1/gQCAPUAAkD9/gQCAP0AAkDZ/gQCANkAAkDx/gQCAPEAAkD9/gQCAP0CDAJA4f4EAgDhAAJA9f4EAgD1AAJBAf4EAgEBAAJA4f4EAgDhAAJA9f4EAgD1AAJBAf4EAgEBAAJBEfwCQOH+BAIA4QACQPX+BAIA9QACQQH8ggERAAJBEf2CAQEAAgERAAJBEfwCQOH+BAIA4QACQP3+BAIA/QACQQn+BAIBCQACQOH+BAIA4QACQP3+BAIA/QACQQn+BAIBCQACQOH+BAIA4QACQP3+BAIA/QACQQn+BAIBEQACAQkAAkER/AJA4f4EAgDhAAJA/f4EAgD9AAJBCfyCAREAAkER/YIBCQACAREAAkER/AJA4f4EAgDhAAJA9f4EAgD1AAJBAf4EAgEBAAJA4f4EAgDhAAJA9f4EAgD1AAJBAf4EAgERAAIBAQACQRX8AkDl/gQCAOUAAkD1/gQCAPUAAkEJ/gQCAQkAAkDl/gQCAOUAAkD1/gQCAPUAAkEJ/gQCARUAAgEJAAJBEfwCQOH+BAIA4QACQO3+BAIA7QACQQH+BAIBAQACQOH+BAIA4QACQO3+BAIA7QACQQH+BAIBEQACAQEAAkEJ/AJA5f4EAgDlAAJA7f4EAgDtAAJA/f4EAgEJAAIA/QACQR38AkDl/gQCAOUAAkDt/gQCAO0AAkD9/gQCAR0AAgD9AAJBAfwCQOH+BAIA4QACQO3+BAIA7QIEAgEBAAJA4f4EAgDhAAJA7f4EAgDtAAJBAf4EAgEBAAJA4f4EAgDhAAJA7f4EAgDtAAJBAf4EAgEBAAJA4f4EAgDhAAJA7f4EAgDtAAJBAf4EAgEBAAJA3f4EAgDdAAJA7f4EAgDtAAJBAf4EAgEBAAJA3f4EAgDdAAJA7f4EAgDtAAJBAf4EAgEBAAJA3f4EAgDdAAJA7f4EAgDtAAJBAf4EAgEBAAJBDfwCQN3+BAIA3QACQO3+BAIA7QACQQH8ggENAAJBDf2CAQEAAgENAAJBDfwCQN3+BAIA3QACQO3+BAIA7QACQQX+BAIBBQACQN3+BAIA3QACQO3+BAIA7QACQQX+BAIBBQACQN3+BAIA3QACQO3+BAIA7QACQQX+BAIBDQACAQUAAkEN/AJA3f4EAgDdAAJA7f4EAgDtAAJBBfyCAQ0AAkEN/YIBBQACAQ0AAkEN/AJA3f4EAgDdAAJA8f4EAgDxAAJBAf4EAgEBAAJA3f4EAgDdAAJA7f4EAgDtAAJBAf4EAgEBAAJA3f4EAgDdAAJA9f4EAgD1AAJBAf4EAgENAAIBAQACQQn+DAIBCQACQQn+GAIBCQACQQ3+DAIBDQACQQH+DAIBAQACQQn+GAIBCQACQQn+GAIBCQACQO3+BAJA+f4EAgD5AAJBCf4EAgDtAAIBCQACQO3+BAIA7QACQPn+BAIA+QACQQn+BAIBCQACQO3+BAIA7QACQP3+BAIA/QACQQn+BAIBCQACQR38AkDt/gQCAO0AAkD9/gQCAP0AAkEJ/gQCAR0AAgEJAAJBIfwCQO3+BAIA7QACQQH+BAIBAQACQQ3+BAIBDQACQO3+BAIA7QACQQH+BAIBAQACQQ3+BAIBDQACQO3+BAIA7QACQQH+BAIBAQACQQ3+BAIBIQACAQ0AAkEZ/AJA7f4EAgDtAAJBAf4EAgEBAAJBDf4EAgEZAAIBDQACQR38AkDt/gQCAO0AAkD9/gQCAP0AAkEJ/gQCAQkAAkDt/gQCAO0AAkD9/gQCAP0AAkEJ/gQCAQkAAkDt/gQCAO0AAkD9/gQCAP0AAkEJ/gQCAR0AAgEJAAJBHfwCQO3+BAIA7QACQP3+BAIA/QACQQn+BAIBHQACAQkAAkEh/AJA7f4EAgDtAAJBAf4EAgEBAAJBDf4EAgENAAJA7f4EAgDtAAJBAf4EAgEBAAJBDf4EAgENAAJA7f4EAgDtAAJBAf4EAgEBAAJBDf4EAgEhAAIBDQACQRn8AkDt/gQCAO0AAkEB/gQCAQEAAkEN/gQCARkAAgENAAJBHfwCQO3+BAIA7QACQP3+BAIA/QACQQn+BAIBCQACQO3+BAIA7QACQP3+BAIA/QACQQn+BAIBHQACAQkAAkEd/AJA7f4EAgDtAAJA+f4EAgD5AAJBBf4EAgEFAAJA7f4EAgDtAAJA+f4EAgD5AAJBBf4EAgEdAAIBBQACQR38AkDt/gQCAO0AAkD1/gQCAPUAAkER/gQCAREAAkDt/gQCAO0AAkD1/gQCAPUAAkER/gQCAR0AAgERAAJBFfwCQOX+BAIA5QACQPX+BAIA9QACQQn+BAIBCQACQOX+BAIA5QACQPX+BAIA9QACQQn+BAIBFQACAQkAAkEN/hgCAQ0AAkEJ/hgCAQkAAkD1/hgCAPUAAkD1/gwCAPUAAkD1/gwCAPUCFAJBCf4EAgEJAAJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEVAAJBJfwCQPX+BAIA9QACQQn+BAIBCQACQRX8ggElAAJBJf2CARUAAgElAAJBJfwCQPX+BAIA9QACQRH+BAIBEQACQR3+BAIBHQACQPX+BAIA9QACQRH+BAIBEQACQR3+BAIBHQACQPX+BAIA9QACQRH+BAIBEQACQR3+BAIBJQACAR0AAkEl/AJA9f4EAgD1AAJBEf4EAgERAAJBHfyCASUAAkEl/YIBHQACASUAAkEl/AJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEVAAJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgElAAIBFQACQSH8AkDx/gQCAPEAAkEJ/gQCAQkAAkEV/gQCASEAAgEVAAJBJfwCQPX+BAIA9QACQQn+BAIBCQACQRX+BAIBJQACARUAAkEt/AJA/f4EAgD9AAJBCf4EAgEJAAJBEf4EAgERAAJA/f4EAgD9AAJBCf4EAgEJAAJBEf4EAgERAAJA/f4EAgD9AAJBCf4EAgEJAAJBEf4EAgEtAAIBEQACQS38AkD9/gQCAP0AAkEJ/gQCAQkAAkER/gQCAS0AAgERAAJBMfwCQQH+BAIBAQACQRH+BAIBEQACQSX+BAIBJQACQQH+BAIBAQACQRH+BAIBEQACQSX+BAIBMQACASUAAkEt/AJA/f4EAgD9AAJBCf4EAgEJAAJBFf4EAgEtAAIBFQACQSX8AkD1/gQCAPUAAkEB/gQCAQEAAkEZ/gQCASUAAgEZAAJBIf4EAgEhAAJA8f4EAgDxAAJA/f4EAgD9AAJBEf4EAkDx/gQCAPEAAkD9/gQCAREAAgD9AAJBFf4EAkDx/gQCAPEAAkD9/gQCARUAAgD9AAJBCf4EAkDx/gQCAPEAAkD9/gQCAQkAAgD9AgQCQPH+BAIA8QACQP3+BAIA/QACQOH+BAJA8f4EAgDxAAJA/f4EAgDhAAIA/QACQOX+BAJA8f4EAgDxAAJA/f4EAgDlAAIA/QACQNn+BAJA8f4EAgDxAAJA/f4EAgDZAAIA/QIEAkEB/gQCAQEAAkER/gQCAREAAkEl/gQCQQH+BAIBAQACQRH+BAIBJQACAREAAkEx/gQCQQH+BAIBAQACQRH+BAIBMQACAREAAkEl/gQCQQH+BAIBAQACQRH+BAIBJQACARECPAJA8f4EAgDxAAJA5f4EAgDlAAJA/f4EAgD9AAJA8f4EAgDxAAJBCf4EAgEJAAJA/f4EAgD9AAJBFf4EAgEVAAJBCf4EAgEJAAJBIf4EAgEhAgwCQQH+BAIBAQACQPX+BAIA9QACQRH+BAIBEQACQQH+BAIBAQACQSX+BAIBJQACQRH+BAIBEQACQTH+BAIBMQACQSX+BAIBJQACQRH+BAIBEQACQPX+BAIA9QACQQ3+BAIBDQACQQH+BAIBAQACQRn+BAIBGQACQQ3+BAIBDQACQSX+BAIBJQACQRn+BAIBGQACQTH+BAIBMQACQSX+BAIBJQACQT3+BAIBPQACQTH+BAIBMQACQUn+BAIBSQACQQn+BAIBCQACQSH+BAIBIQACQRX+BAIBFQACQS3+BAIBLQACQSH+BAIBIQACQTn+BAIBOQACQS3+BAIBLQACQUX+BAIBRQACQTn+BAIBOQACQVH+BAIBUQACQUX+BAIBRQACQV3+BAIBXQACQVH+BAIBUQACQTn+BAIBOQACQUX+BAIBRQACQS3+BAIBLQACQTn+BAIBOQACQSH+BAIBIQACQS3+BAIBLQACQRX+BAIBFQACQSH+BAIBIQACQQn+BAIBCQACQRX+BAIBFQACQP3+BAIA/QACQQn+BAIBCQACQPH+BAIA8QACQP3+BAIA/QACQOX+BAIA5QACQPH+BAIA8QACQNn+BAIA2QACQOX+BAIA5QACQM3+BAJA2f4EAgDNAAIA2QACQMX+BAJA2f4EAgDZAAJA5f4EAgDFAAIA5QACQMH+BAJA2f4EAgDZAAJA4f4EAgDhAAJA5f4EAgDlAAJA4f4EAgDhAAJA2f4EAgDBAAIA2QACQM3+BAJA2f4EAgDZAAJA5f4EAgDNAAIA5QACQMX+BAJA2f4EAgDZAAJA5f4EAgDFAAIA5QACQMH+BAJA2f4EAgDZAAJA4f4EAgDhAAJA5f4EAgDlAAJA4f4EAgDhAAJA2f4EAgDBAAIA2QACQMn+BAJA2f4EAgDZAAJA5f4EAgDJAAIA5QACQMX+BAJA2f4EAgDZAAJA5f4EAgDFAAIA5QACQMH+BAJA2f4EAgDZAAJA4f4EAgDhAAJA5f4EAgDlAAJA4f4EAgDhAAJA2f4EAgDBAAIA2QACQMX+BAIAxQACQNH+BAIA0QACQPX+BAIA9QACQMX+BAIAxQACQNH+BAIA0QACQPX+BAIA9QACQM3+BAIAzQACQOX+BAIA5QACQPX+BAIA9QACQM3+BAIAzQACQOX+BAIA5QACQPX+BAIA9QACQM3+BAIAzQACQOH+BAIA4QACQPH+BAIA8QACQM3+BAIAzQACQNn+BAIA2QACQPH+BAIA8QACQNH+BAIA0QACQOH+BAIA4QACQPX+BAIA9QACQOH+BAIA4QACQPX+BAIA9QACQQH+BAIBAQACQOH+BAIA4QACQPX+BAIA9QACQQH+BAIBAQACQRH8AkDh/gQCAOEAAkD1/gQCAPUAAkEB/IIBEQACQRH9ggEBAAIBEQACQRH8AkDh/gQCAOEAAkD9/gQCAP0AAkEJ/gQCAQkAAkDh/gQCAOEAAkD9/gQCAP0AAkEJ/gQCAQkAAkDh/gQCAOEAAkD9/gQCAP0AAkEJ/gQCAREAAgEJAAJBEfwCQOH+BAIA4QACQP3+BAIA/QACQQn8ggERAAJBEf2CAQkAAgERAAJBEfwCQOH+BAIA4QACQPX+BAIA9QACQQH+BAIBAQACQOH+BAIA4QACQPX+BAIA9QACQQH+BAIBEQACAQEAAkEV/AJA5f4EAgDlAAJA9f4EAgD1AAJBCf4EAgEJAAJA5f4EAgDlAAJA9f4EAgD1AAJBCf4EAgEVAAIBCQACQRH8AkDh/gQCAOEAAkDt/gQCAO0AAkEB/gQCAQEAAkDh/gQCAOEAAkDt/gQCAO0AAkEB/gQCAREAAgEBAAJBCfwCQOX+BAIA5QACQO3+BAIA7QACQP3+BAIBCQACAP0AAkEd/AJA5f4EAgDlAAJA7f4EAgDtAAJA/f4EAgEdAAIA/QACQQH8AkDh/gQCAOEAAkDt/gQCAO0CBAIBAQACQO3+BAIA7QACQQH+BAIBAQACQRH+BAIBEQACQO3+BAIA7QACQQH+BAIBAQACQRH+BAIBEQACQR38AkDt/gQCAO0AAkEB/gQCAQEAAkER/IIBHQACQR39ggERAAIBHQACQR38AkDt/gQCAO0AAkEJ/gQCAQkAAkEV/gQCARUAAkDt/gQCAO0AAkEJ/gQCAQkAAkEV/gQCARUAAkDt/gQCAO0AAkEJ/gQCAQkAAkEV/gQCAR0AAgEVAAJBHfwCQO3+BAIA7QACQQn+BAIBCQACQRX8ggEdAAJBHf2CARUAAgEdAAJBHfwCQO3+BAIA7QACQQH+BAIBAQACQRH+BAIBEQACQO3+BAIA7QACQQH+BAIBAQACQRH+BAIBHQACAREAAkEh/AJA8f4EAgDxAAJBCf4EAgEJAAJBEf4EAgEhAAIBEQACQSX8AkD1/gQCAPUAAkEB/gQCAQEAAkER/gQCASUAAgERAAJBLfwCQP3+BAIA/QACQQn+BAIBCQACQRH+BAIBEQACQP3+BAIA/QACQQn+BAIBCQACQRH+BAIBLQACAREAAkEx/AJBAf4EAgEBAAJBEf4EAgERAAJBJf4EAgElAAJBAf4EAgEBAAJBEf4EAgERAAJBJf4EAgExAAIBJQACQSn8AkD5/gQCAPkAAkEJ/gQCAQkAAkEV/gQCARUAAkD5/gQCAPkAAkEJ/gQCAQkAAkEV/gQCASkAAgEVAAJBIfwCQPH+BAIA8QACQQn+BAIBCQACQRH+BAIBEQACQPH+BAIA8QACQQn+BAIBCQACQRH+BAIBIQACAREAAkEl/AJA9f4EAgD1AAJBAf4EAgEBAAJBEf4EAgERAAJA9f4EAgD1AAJBAf4EAgEBAAJBEf4EAgERAAJA9f4EAgD1AAJBBf4EAgEFAAJBEf4EAgElAAIBEQACQSX8AkD1/gQCAPUAAkEF/gQCAQUAAkER/gQCASUAAgERAAJBKfwCQPX+BAIA9QACQQn+BAIBCQACQRX+BAIBFQACQPX+BAIA9QACQQn+BAIBCQACQRX+BAIBFQACQPX+BAIA9QACQQn+BAIBCQACQRX+BAIBKQACARUAAkEh/AJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEhAAIBFQACQSX8AkD1/gQCAPUAAkEF/gQCAQUAAkER/gQCAREAAkD1/gQCAPUAAkEF/gQCAQUAAkER/gQCAREAAkD1/gQCAPUAAkEF/gQCAQUAAkER/gQCASUAAgERAAJBJfwCQPX+BAIA9QACQQX+BAIBBQACQRH+BAIBJQACAREAAkEp/AJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEVAAJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEVAAJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEpAAIBFQACQSH8AkD1/gQCAPUAAkEJ/gQCAQkAAkEV/gQCASEAAgEVAAJBJfwCQPX+BAIA9QACQQX+BAIBBQACQRH+BAIBEQACQPX+BAIA9QACQQX+BAIBBQACQRH+BAIBJQACAREAAkEl/AJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgEVAAJA9f4EAgD1AAJBCf4EAgEJAAJBFf4EAgElAAIBFQACQR38AkDt/gQCAO0AAkEJ/gQCAQkAAkEV/gQCARUAAkDt/gQCAO0AAkEJ/gQCAQkAAkEV/gQCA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", "license": "CC BY-SA 2.5"},
   {"id": "pd-invention-1", "name": "Invention No. 1", "genre": "Baroque", "group": "pd", "credit": "Johann Sebastian Bach, Invention No. 1 in C major, BWV 772. Mutopia Project MIDI typeset by jeff covey, CC BY-SA 3.0.", "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=40", "b64": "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", "license": "CC BY-SA 3.0"},
   {"id": "pd-minuet-g", "name": "Minuet in G", "genre": "Baroque", "group": "pd", "credit": "Johann Sebastian Bach (attr.), Minuet in G major, BWV Anh. 114. MIDI by the Mutopia Project, public domain.", "source": "https://commons.wikimedia.org/wiki/File:Bach_-_Minuet_in_G_Major.mid", "b64": "TVRoZAAAAAYAAQADAYBNVHJrAAAAoQD/AR9DcmVhdG9yOiBHTlUgTGlseVBvbmQgMS4zLjExNy4KAP8BNEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkLCBhdCBNb24gQXByICAyIDE4OjQzOjE4IDIwMDEA/wEzZnJvbSBtdXNpY2FsIGRlZmluaXRpb246IGFubmEtbWFnZGFsZW5hLTA0Lmx5OjEyOTozAP8DB1RyYWNrIDAA/y8ATVRyawAABKwA/wMAAP9RAwaKGwD/BA9icmlnaHQgYWNvdXN0aWMAwQEAkUp/gwCBSkAAkUN/gUCBQ0AAkUV/gUCBRUAAkUd/gUCBR0AAkUh/gUCBSEAAkUp/gwCBSkAAkUN/gwCBQ0AAkUN/gwCBQ0AAkUx/gwCBTEAAkUh/gUCBSEAAkUp/gUCBSkAAkUx/gUCBTEAAkU5/gUCBTkAAkU9/gwCBT0AAkUN/gwCBQ0AAkUN/gwCBQ0AAkUh/gwCBSEAAkUp/gUCBSkAAkUh/gUCBSEAAkUd/gUCBR0AAkUV/gUCBRUAAkUd/gwCBR0AAkUh/gUCBSEAAkUd/gUCBR0AAkUV/gUCBRUAAkUN/gUCBQ0AAkUJ/gwCBQkAAkUN/gUCBQ0AAkUV/gUCBRUAAkUd/gUCBR0AAkUN/gUCBQ0AAkUd/hECBR0AAkUV/hECBRUAAkUp/gwCBSkAAkUN/gUCBQ0AAkUV/gUCBRUAAkUd/gUCBR0AAkUh/gUCBSEAAkUp/gwCBSkAAkUN/gwCBQ0AAkUN/gwCBQ0AAkUx/gwCBTEAAkUh/gUCBSEAAkUp/gUCBSkAAkUx/gUCBTEAAkU5/gUCBTkAAkU9/gwCBT0AAkUN/gwCBQ0AAkUN/gwCBQ0AAkUh/gwCBSEAAkUp/gUCBSkAAkUh/gUCBSEAAkUd/gUCBR0AAkUV/gUCBRUAAkUd/gwCBR0AAkUh/gUCBSEAAkUd/gUCBR0AAkUV/gUCBRUAAkUN/gUCBQ0AAkUV/gwCBRUAAkUd/gUCBR0AAkUV/gUCBRUAAkUN/gUCBQ0AAkUJ/gUCBQkAAkUN/iQCBQ0AAkVN/gwCBU0AAkU9/gUCBT0AAkVF/gUCBUUAAkVN/gUCBU0AAkU9/gUCBT0AAkVF/gwCBUUAAkUp/gUCBSkAAkUx/gUCBTEAAkU5/gUCBTkAAkUp/gUCBSkAAkU9/gwCBT0AAkUx/gUCBTEAAkU5/gUCBTkAAkU9/gUCBT0AAkUp/gUCBSkAAkUl/gwCBSUAAkUd/gUCBR0AAkUl/gUCBSUAAkUV/gwCBRUAAkUV/gUCBRUAAkUd/gUCBR0AAkUl/gUCBSUAAkUp/gUCBSkAAkUx/gUCBTEAAkU5/gUCBTkAAkU9/gwCBT0AAkU5/gwCBTkAAkUx/gwCBTEAAkU5/gwCBTkAAkUV/gwCBRUAAkUl/gwCBSUAAkUp/iQCBSkAAkUp/gwCBSkAAkUN/gUCBQ0AAkUJ/gUCBQkAAkUN/gwCBQ0AAkUx/gwCBTEAAkUN/gUCBQ0AAkUJ/gUCBQkAAkUN/gwCBQ0AAkUp/gwCBSkAAkUh/gwCBSEAAkUd/gwCBR0AAkUV/gUCBRUAAkUN/gUCBQ0AAkUJ/gUCBQkAAkUN/gUCBQ0AAkUV/gwCBRUAAkT5/gUCBPkAAkUB/gUCBQEAAkUJ/gUCBQkAAkUN/gUCBQ0AAkUV/gUCBRUAAkUd/gUCBR0AAkUh/gwCBSEAAkUd/gwCBR0AAkUV/gwCBRUAAkUd/gUCBR0AAkUp/gUCBSkAAkUN/gwCBQ0AAkUJ/gwCBQkAAkUN/AJE+fwCRO3+JAIFDQACBPkAAgTtAAP8vAE1UcmsAAALHAP8DAAD/UQMGihsA/wQPYnJpZ2h0IGFjb3VzdGljAMIBAJI+fwCSO38Akjd/hgCCPkAAgjtAAII3QACSOX+DAII5QACSO3+JAII7QACSPH+JAII8QACSO3+JAII7QACSOX+JAII5QACSN3+JAII3QACSPn+DAII+QACSO3+DAII7QACSN3+DAII3QACSPn+DAII+QACSMn+BQIIyQACSPH+BQII8QACSO3+BQII7QACSOX+BQII5QACSO3+GAII7QACSOX+DAII5QACSN3+DAII3QACSO3+DAII7QACSN3+DAII3QACSPH+JAII8QACSO3+DAII7QACSPH+BQII8QACSO3+BQII7QACSOX+BQII5QACSN3+BQII3QACSOX+GAII5QACSNn+DAII2QACSN3+GAII3QACSO3+DAII7QACSPH+DAII8QACSPn+DAII+QACSMn+DAIIyQACSN3+GAII3QACSK3+DAIIrQACSN3+JAII3QACSNn+JAII2QACSNH+DAII0QACSN3+DAII3QACSNH+DAII0QACSOX+GAII5QACSLX+DAIItQACSOX+JAII5QACSO3+DAII7QACSPn+DAII+QACSPX+DAII9QACSPn+DAII+QACSNn+DAII2QACSOX+DAII5QACSPn+DAII+QACSMn+DAIIyQACSPH+DAII8QACSO3+DAJI+f4MAgjtAAJI7f4MAgj5AAII7QACSPH+DAJJAf4MAgjxAAJI8f4MAgkBAAII8QACSO3+DAII7QACSOX+DAII5QACSN3+DAII3QACSPn+GAII+QIMAkjJ/hgCSNX+DAIIyQACCNUAAkjR/gwCCNEAAkjd/gwCCN0AAkjZ/gwCCNkAAkjd/gwCCN0AAki9/gwCCL0AAkjJ/gwCCMkAAkjd/gwCCN0AAkjJ/gwCCMkAAkit/gwCCK0AA/y8A"},
-  {"id": "pd-gymnopedie", "name": "Gymnopédie No. 1", "genre": "Impressionist", "group": "pd", "credit": "Erik Satie, Gymnopédie No. 1 (1888), first eight bars. Wikimedia Commons MIDI, public domain.", "source": "https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_1_first_eight_bars.mid", "b64": "TVRoZAAAAAYAAQACA8BNVHJrAAAAKQD/WAQDAhgIAP9ZAgIAAP9RAwpnWgD/AgxDb3B5cmlnaHQgqSAB/y8ATVRyawAAAZQAwAAAsHkAALBAAACwWzAAsAozALAHZACweQAAsEAAALBbMACwCjMAsAdkAP8DBVBpYW5vAJArJ4dAkDsnAJA+JwCQQiePAIA7AACAPgAAgEIAAIArAACQJieHQJA5JwCQPScAkEInjwCAOQAAgD0AAIBCAACAJgAAkCsnh0CQOycAkD4nAJBCJ48AgDsAAIA+AACAQgAAgCsAAJAmJ4dAkDknAJA9JwCQQiePAIA5AACAPQAAgEIAAIAmAACQKyeHQJBOJwCQOycAkD4nAJBCJ4dAkFErE4BOAIctgCsAAJBPLgCQJi4TgFEAE4A7AACAPgAAgEIAhxqQTjEAkDknAJA9JwCQQicTgE8Ahy2QSTMTgE4Ahy2AJgAAkEc2AJArOBOASQATgDkAAIA9AACAQgCHGpBJPQCQOycAkD4nAJBCJxOARwCHLZBKOROASQCHLYArAACQRTEAkCYzE4BKABOAOwAAgD4AAIBCAIcakDknAJA9JwCQQieNboBFAIESgDkAAIA9AACAQgAAgCYAAf8vAA=="},
+  {"id": "pd-gymnopedie", "name": "Gymnopédie No. 1", "genre": "Impressionist", "group": "pd", "credit": "Erik Satie, Gymnopédie No. 1 (1888). Mutopia Project MIDI by Evin Robertson, public domain.", "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37", "b64": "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"},
   {"id": "pd-ogive", "name": "Ogive No. 1", "genre": "Impressionist / Chill", "group": "pd", "credit": "Erik Satie, Ogive No. 1. MIDI by David Cooke, released into the public domain.", "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_Ogive_No.1.mid", "b64": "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"},
   {"id": "pd-mazurka", "name": "Mazurka Op. 6 No. 1", "genre": "Romantic", "group": "pd", "credit": "Frédéric Chopin, Mazurka in F-sharp minor, Op. 6 No. 1. MIDI by Michael Bednarek, CC0.", "source": "https://commons.wikimedia.org/wiki/File:Chopin,_Mazurkas,_Op._6,_No._1.mid", "b64": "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"},
   {"id": "pd-scarborough", "name": "Scarborough Fair", "genre": "Folk", "group": "pd", "credit": "Traditional English ballad. Setting and MIDI by Peter Gerloff (Rabanus Flavus), CC0.", "source": "https://commons.wikimedia.org/wiki/File:Scarborough_Fair_(ballad).mid", "b64": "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"},
@@ -14641,6 +15196,290 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
   def("reboot","Secret","reboot","Simulate rebooting",function(){clearScreen();welcome();});
   def("matrix","Secret","matrix","Alias of cmatrix",function(a){return commands.cmatrix.fn(a);});
 
+  // ---------- extra commonly used commands (simulated) ----------
+  var DIRS_STACK = [];
+  def("sort","Files","sort [-r] [file]","Sort lines alphabetically; -r reverses",function(a){
+    var rev=a.indexOf("-r")>=0; a=a.filter(function(x){return x!=="-r";});
+    var text=a.length?read(a[0],"sort"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("sort: missing file operand (or pipe something into it)");
+    var ls=lines(text).slice().sort(); if(rev)ls.reverse(); out(ls.join("\n"));
+  });
+  def("uniq","Files","uniq [-c] [file]","Remove adjacent duplicate lines; -c counts them",function(a){
+    var count=a.indexOf("-c")>=0; a=a.filter(function(x){return x!=="-c";});
+    var text=a.length?read(a[0],"uniq"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("uniq: missing file operand (or pipe something into it)");
+    var ls=lines(text), outL=[], prev=null, n=0;
+    ls.forEach(function(l){ if(l===prev)n++; else { if(prev!=null) outL.push(count?(String(n).padStart(7," ")+" "+prev):prev); prev=l; n=1; } });
+    if(prev!=null) outL.push(count?(String(n).padStart(7," ")+" "+prev):prev);
+    out(outL.join("\n"));
+  });
+  def("cut","Files","cut -d DELIM -f N [file]","Cut fields from each line",function(a){
+    var d="\t", f=1, file=null;
+    for(var i=0;i<a.length;i++){
+      if(a[i]==="-d")d=a[++i]||"\t";
+      else if(a[i]==="-f")f=Math.max(1,parseInt(a[++i],10)||1);
+      else file=a[i];
+    }
+    var text=file?read(file,"cut"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!file&&!(ctx&&ctx.stdin!=null))fail("cut: missing file operand (or pipe something into it)");
+    out(lines(text).map(function(l){return (l.split(d)[f-1]||"");}).join("\n"));
+  });
+  def("tr","Files","tr SET1 SET2","Translate characters from piped input",function(a){
+    need(a,2,"tr SET1 SET2");
+    var text=ctx&&ctx.stdin!=null?plain(ctx.stdin):"";
+    if(!text)fail("tr: pipe text into tr");
+    var A=a[0], B=a[1], map={};
+    for(var i=0;i<A.length;i++) map[A[i]]=B[Math.min(i,B.length-1)]||"";
+    out(text.split("").map(function(ch){return Object.prototype.hasOwnProperty.call(map,ch)?map[ch]:ch;}).join("").replace(/\n$/,""));
+  });
+  def("rev","Files","rev [file]","Reverse each line",function(a){
+    var text=a.length?read(a[0],"rev"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("rev: missing file operand (or pipe something into it)");
+    out(lines(text).map(function(l){return l.split("").reverse().join("");}).join("\n"));
+  });
+  def("tac","Files","tac [file]","Print a file last line first",function(a){
+    var text=a.length?read(a[0],"tac"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("tac: missing file operand (or pipe something into it)");
+    out(lines(text).reverse().join("\n"));
+  });
+  def("nl","Files","nl [file]","Number the lines of a file",function(a){
+    var text=a.length?read(a[0],"nl"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("nl: missing file operand (or pipe something into it)");
+    out(lines(text).map(function(l,i){return String(i+1).padStart(6," ")+"  "+l;}).join("\n"));
+  });
+  def("more","Files","more [file]","Show a file (same as cat in this small terminal)",function(a){return commands.cat.fn(a);});
+  def("less","Files","less [file]","Show a file (same as cat in this small terminal)",function(a){return commands.cat.fn(a);});
+  def("diff","Files","diff file1 file2","Compare two virtual files line by line",function(a){
+    need(a,2,"diff file1 file2");
+    var A=lines(read(a[0],"diff")), B=lines(read(a[1],"diff"));
+    var n=Math.max(A.length,B.length), changed=0;
+    for(var i=0;i<n;i++){
+      if(A[i]===B[i]) continue;
+      changed++;
+      if(A[i]!=null) out(c("red","< "+A[i]));
+      if(B[i]!=null) out(c("green","> "+B[i]));
+    }
+    if(!changed) out(c("dim","Files are identical."));
+    return changed?1:0;
+  });
+  def("cmp","Files","cmp file1 file2","Compare two files byte by byte",function(a){
+    need(a,2,"cmp file1 file2");
+    var A=read(a[0],"cmp"), B=read(a[1],"cmp");
+    if(A===B){out(c("dim","Files are identical."));return 0;}
+    out(a[0]+" "+a[1]+" differ"); return 1;
+  });
+  def("ln","Files","ln [-s] target link","Create a virtual link (stored as a small pointer file)",function(a){
+    var sym=a[0]==="-s"; if(sym)a=a.slice(1);
+    need(a,2,"ln [-s] target link");
+    write(a[1], (sym?"symlink -> ":"hardlink -> ")+a[0]+"\n", false, "ln");
+  });
+  def("paste","Files","paste file1 file2","Merge lines of files side by side",function(a){
+    need(a,2,"paste file1 file2");
+    var A=lines(read(a[0],"paste")), B=lines(read(a[1],"paste"));
+    var n=Math.max(A.length,B.length), rows=[];
+    for(var i=0;i<n;i++) rows.push((A[i]||"")+"\t"+(B[i]||""));
+    out(rows.join("\n"));
+  });
+  def("fold","Files","fold [-w width] [file]","Wrap lines to a width",function(a){
+    var w=80; if(a[0]==="-w"){w=Math.max(8,parseInt(a[1],10)||80); a=a.slice(2);}
+    var text=a.length?read(a[0],"fold"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("fold: missing file operand (or pipe something into it)");
+    var rows=[];
+    lines(text).forEach(function(l){ for(var i=0;i<l.length;i+=w) rows.push(l.slice(i,i+w)); if(!l) rows.push(""); });
+    out(rows.join("\n"));
+  });
+  def("sleep","System","sleep seconds","Wait a moment (maximum 5 seconds)",async function(a){
+    var s=Math.max(0,Math.min(5,parseFloat(a[0])||1));
+    await new Promise(function(r){setTimeout(r,s*1000);});
+  });
+  def("time","System","time command","Run a command and show how long it took",async function(a){
+    need(a,1,"time command");
+    var t0=Date.now();
+    var code=await invoke(a[0],a.slice(1),0);
+    out(c("dim","real  "+((Date.now()-t0)/1000).toFixed(3)+"s"));
+    return code;
+  });
+  def("type","System","type command","Say whether a name is a command or alias",function(a){
+    need(a,1,"type command");
+    a.forEach(function(k){
+      if(aliases[k]) out(k+" is aliased to '"+aliases[k]+"'");
+      else if(commands[k]) out(k+" is a foxsh builtin");
+      else out(k+": not found");
+    });
+  });
+  def("command","System","command -v name","Show how a command would be run",function(a){
+    if(a[0]==="-v") a=a.slice(1);
+    need(a,1,"command -v name");
+    if(commands[a[0]]||aliases[a[0]]) out(a[0]); else return 1;
+  });
+  def("whereis","System","whereis command","Locate a virtual command",function(a){return commands.which.fn(a);});
+  def("apropos","System","apropos word","Search command descriptions",function(a){
+    need(a,1,"apropos word");
+    var q=a.join(" ").toLowerCase(), hits=0;
+    Object.keys(commands).sort().forEach(function(k){
+      if(commands[k].group==="Secret")return;
+      if(k.indexOf(q)>=0 || String(commands[k].desc).toLowerCase().indexOf(q)>=0){ out(k+" — "+commands[k].desc); hits++; }
+    });
+    if(!hits) out("nothing appropriate");
+  });
+  def("whatis","System","whatis command","Show a one-line command description",function(a){
+    need(a,1,"whatis command");
+    if(!commands[a[0]]) fail("whatis: nothing appropriate");
+    out(a[0]+" — "+commands[a[0]].desc);
+  });
+  def("printenv","System","printenv [NAME]","Print environment variables",function(a){
+    if(a[0]) out(env[a[0]]!=null?env[a[0]]:"");
+    else Object.keys(env).sort().forEach(function(k){out(k+"="+env[k]);});
+  });
+  def("unset","System","unset NAME","Remove an environment variable",function(a){ a.forEach(function(k){ delete env[k]; }); });
+  def("pushd","Files","pushd [directory]","Push a directory and change to it",function(a){
+    DIRS_STACK.push(cwd);
+    return commands.cd.fn(a.length?a:[HOME]);
+  });
+  def("popd","Files","popd","Pop a directory from the stack",function(){
+    if(!DIRS_STACK.length) fail("popd: directory stack empty");
+    cwd=DIRS_STACK.pop(); updateUI();
+  });
+  def("dirs","Files","dirs","Show the directory stack",function(){
+    out([display(cwd)].concat(DIRS_STACK.slice().reverse().map(display)).join(" "));
+  });
+  def("locate","Files","locate pattern","Find files whose path contains a pattern",function(a){
+    need(a,1,"locate pattern");
+    var q=a[0].toLowerCase();
+    Object.keys(fs).sort().forEach(function(p){ if(p.toLowerCase().indexOf(q)>=0) out(p); });
+  });
+  def("xargs","Files","xargs command","Run a command with piped words as arguments",async function(a){
+    var text=ctx&&ctx.stdin!=null?plain(ctx.stdin):"";
+    if(!text) fail("xargs: pipe text into xargs");
+    var words=text.trim().split(/\s+/).filter(Boolean);
+    var cmd=a[0]||"echo";
+    return await invoke(cmd, a.slice(1).concat(words), 0);
+  });
+  def("awk","Files","awk '{print $N}' [file]","Print a field from each line (simple form)",function(a){
+    var prog=a[0]||"{print $1}", file=a[1];
+    var m=prog.match(/print\s+\$(\d+)/);
+    var n=m?+m[1]:1;
+    var text=file?read(file,"awk"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!file&&!(ctx&&ctx.stdin!=null))fail("awk: missing file operand (or pipe something into it)");
+    out(lines(text).map(function(l){return (l.trim().split(/\s+/)[n-1]||"");}).join("\n"));
+  });
+  def("sed","Files","sed s/old/new/ [file]","Replace text (simple s/old/new/ form)",function(a){
+    need(a,1,"sed s/old/new/ [file]");
+    var m=String(a[0]).match(/^s\/(.*)\/(.*)\/$/);
+    if(!m) fail("sed: use the form sed s/old/new/");
+    var text=a[1]?read(a[1],"sed"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a[1]&&!(ctx&&ctx.stdin!=null))fail("sed: missing file operand (or pipe something into it)");
+    out(text.split(m[1]).join(m[2]).replace(/\n$/,""));
+  });
+  def("shuf","Files","shuf [file]","Shuffle lines randomly",function(a){
+    var text=a.length?read(a[0],"shuf"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("shuf: missing file operand (or pipe something into it)");
+    var ls=lines(text);
+    for(var i=ls.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=ls[i]; ls[i]=ls[j]; ls[j]=t; }
+    out(ls.join("\n"));
+  });
+  def("factor","System","factor number","Print prime factors",function(a){
+    need(a,1,"factor number");
+    var n=Math.abs(parseInt(a[0],10)||0), orig=n, f=[];
+    for(var p=2;p*p<=n;p++) while(n%p===0){ f.push(p); n/=p; }
+    if(n>1) f.push(n);
+    out(orig+": "+(f.join(" ")||orig));
+  });
+  def("tty","System","tty","Print the terminal name",function(){out("/dev/pts/0");});
+  def("groups","System","groups","Print group memberships",function(){out(user()==="root"?"root":"travis sudo archive");});
+  def("users","System","users","Print logged-in users",function(){out("travis");});
+  def("w","System","w","Show who is typing and what they are doing",function(){
+    out(" "+new Date().toLocaleTimeString()+" up "+elapsed()+", 1 user");
+    out("USER     TTY      FROM             WHAT");
+    out("travis   pts/0    offline          practicing the home row");
+  });
+  def("last","System","last","Show a pretend login history",function(){
+    out("travis   pts/0    offline    still typing");
+    out("0418     tty?     archive    gone, but the log remains");
+  });
+  def("chown","Files","chown owner file","Pretend to change file ownership",function(a){
+    need(a,2,"chown owner file");
+    node(a[1],"chown");
+    out(c("dim","Ownership of "+a[1]+" is now "+a[0]+" (simulated)."));
+  });
+  def("ifconfig","System","ifconfig","Show simulated network interfaces",function(){
+    out("lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536\n        inet 127.0.0.1\n\neth0: offline (ClatterfoxOS has no real network)");
+  });
+  def("ip","System","ip addr","Show simulated IP addresses",function(){ return commands.ifconfig.fn([]); });
+  def("ss","System","ss","Show simulated sockets",function(){ out("Netid State  Local Address\ntcp   LISTEN 127.0.0.1:4173  (typing trainer, offline)"); });
+  def("netstat","System","netstat","Alias of ss",function(a){return commands.ss.fn(a);});
+  def("traceroute","System","traceroute host","Pretend to trace a route",function(a){
+    out("traceroute to "+(a[0]||"nowhere")+" (offline)");
+    out(" 1  foxgate.local  0.4 ms\n 2  * * *\n 3  ClatterfoxOS has no outside network");
+  });
+  def("nslookup","System","nslookup host","Pretend to look up a host",function(a){
+    out("Server:  127.0.0.1\nName:    "+(a[0]||"clatterfoxos")+"\nAddress: 127.0.0.1");
+  });
+  def("ssh","System","ssh host","Simulate SSH (always offline)",function(a){
+    out("ssh: connect to host "+(a[0]||"remote")+" port 22: ClatterfoxOS is offline on purpose.");
+  });
+  def("scp","System","scp source dest","Simulate SCP (always offline)",function(){ out("scp: network is unavailable in this offline trainer."); });
+  def("tar","Files","tar -tf archive","List a pretend archive",function(a){
+    out("README.txt\nDocuments/typing-tips.txt\nsrc/main.py");
+  });
+  def("gzip","Files","gzip file","Pretend to compress a file",function(a){ need(a,1,"gzip file"); node(a[0],"gzip"); out(c("dim",a[0]+" compressed (simulated).")); });
+  def("gunzip","Files","gunzip file","Pretend to decompress a file",function(a){ need(a,1,"gunzip file"); out(c("dim",a[0]+" restored (simulated).")); });
+  def("zip","Files","zip archive files","Pretend to create a zip archive",function(a){ need(a,1,"zip archive files"); out(c("dim","Wrote "+a[0]+" (simulated).")); });
+  def("unzip","Files","unzip archive","Pretend to extract a zip archive",function(a){ need(a,1,"unzip archive"); out("Archive: "+a[0]+"\n  inflating: README.txt"); });
+  def("crontab","System","crontab -l","Show a pretend crontab",function(){ out("# m h  dom mon dow   command\n0 9  * * *   practice home row\n30 21 * * *  stretch wrists"); });
+  def("systemctl","System","systemctl status [service]","Show simulated service status",function(a){
+    out("● "+(a[1]||a[0]||"clatterfox")+".service - simulated\n   Loaded: loaded\n   Active: active (running)");
+  });
+  def("journalctl","System","journalctl","Show a pretend system journal",function(){
+    out("-- Journal begins at boot --\nclatterfoxos: home row ready\nclatterfoxos: no network, as designed\nclatterfoxos: Subject 0418 last seen typing");
+  });
+  def("watch","System","watch command","Run a command a few times",async function(a){
+    need(a,1,"watch command");
+    for(var i=0;i<3&&!aborted;i++){ out(c("dim","Every 1.0s: "+a.join(" "))); await invoke(a[0],a.slice(1),0); await new Promise(function(r){setTimeout(r,200);}); }
+  });
+  def("info","System","info command","Show help, like man",function(a){return commands.man.fn(a);});
+  def("source","System","source file","Run a short virtual script",async function(a){
+    need(a,1,"source file");
+    var script=lines(read(a[0],"source")).filter(function(l){return l.trim()&&l.trim().charAt(0)!=="#";});
+    if(script.length>50)fail("source: script is too long (50 lines maximum)");
+    var code=0;
+    for(var i=0;i<script.length&&!aborted;i++) code=await runList(parse(script[i]),1);
+    return code;
+  });
+  def("fc","System","fc","List recent history entries",function(){ history.slice(-10).forEach(function(h,i){ out(String(history.length-10+i+1).padStart(5," ")+"  "+h); }); });
+  def("jobs","System","jobs","List simulated background jobs",function(){ out(c("dim","No background jobs. The penguin is napping.")); });
+  def("hexdump","Files","hexdump [file]","Show a short hex dump",function(a){
+    var text=a.length?read(a[0],"hexdump"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("hexdump: missing file operand");
+    var bytes=[]; for(var i=0;i<Math.min(text.length,64);i++) bytes.push(text.charCodeAt(i).toString(16).padStart(2,"0"));
+    out(bytes.join(" "));
+  });
+  def("od","Files","od [file]","Show an octal dump",function(a){
+    var text=a.length?read(a[0],"od"):(ctx&&ctx.stdin!=null?plain(ctx.stdin):"");
+    if(!a.length&&!(ctx&&ctx.stdin!=null))fail("od: missing file operand");
+    var bytes=[]; for(var i=0;i<Math.min(text.length,32);i++) bytes.push(text.charCodeAt(i).toString(8).padStart(3,"0"));
+    out(bytes.join(" "));
+  });
+  def("strings","Files","strings [file]","Print readable text from a file",function(a){ return commands.cat.fn(a); });
+
+  // Expand git with more everyday subcommands.
+  (function(){
+    var old=commands.git.fn;
+    commands.git.fn=function(a){
+      var sub=a[0]||"status";
+      if(sub==="checkout"){ out("Switched to branch '"+clean(a[1]||"main")+"' (simulated)."); return; }
+      if(sub==="clone"){ out("Cloning into '"+clean(a[2]||a[1]||"repo")+"'... done (offline copy)."); return; }
+      if(sub==="stash"){ out(a[1]==="pop"?"Dropped refs/stash@{0} (simulated).":"Saved working directory (simulated)."); return; }
+      if(sub==="restore"){ out("Restored "+clean(a[1]||"files")+" (simulated)."); return; }
+      if(sub==="remote"){ out("origin  offline://clatterfox (fetch)\norigin  offline://clatterfox (push)"); return; }
+      if(sub==="show"){ out(c("yellow","commit a41f8c2")+"\n    Teach the penguin to dance"); return; }
+      if(sub==="init"){ out("Initialized empty Git repository in "+cwd+"/.git/ (simulated)."); return; }
+      return old(a);
+    };
+    commands.git.usage="git status|log|branch|diff|add|commit|push|pull|checkout|clone|stash|restore|remote|show|init";
+    commands.git.desc="Use everyday Git commands on the fictional clatterfox repository";
+  })();
+
   function installBinaries(){
     if(!has("/usr/bin"))mkdirp("/usr/bin");
     Object.keys(commands).forEach(function(k){
@@ -14773,6 +15612,7 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
       if(history[history.length-1]!==line)history.push(line);
       if(history.length>100)history.shift();
       savePrefs();
+      try { if (global.ClatterfoxTutorial) global.ClatterfoxTutorial.onCommand(line); } catch (e) {}
     }
     histIndex=history.length;draft="";
     busy=true;aborted=false;updateUI();
@@ -15038,6 +15878,390 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
 
 </script>
 <script>
+/* metrics.js — standard typing-speed formulas used by Practice and Tests */
+(function (global) {
+  "use strict";
+  var IDLE_MS = 5000;
+
+  function wpm(correctChars, activeMs) {
+    var ms = +activeMs || 0;
+    if (ms < 500) return 0;
+    return ((+correctChars || 0) / 5) / (ms / 60000);
+  }
+  function rawWpm(typedChars, activeMs) {
+    var ms = +activeMs || 0;
+    if (ms < 500) return 0;
+    return ((+typedChars || 0) / 5) / (ms / 60000);
+  }
+  function accuracy(keystrokes, errors) {
+    var k = +keystrokes || 0;
+    if (!k) return 100;
+    return Math.max(0, 100 * (k - (+errors || 0)) / k);
+  }
+  function addActive(activeMs, lastTick, now, idleMs) {
+    idleMs = idleMs == null ? IDLE_MS : idleMs;
+    if (!lastTick) return +activeMs || 0;
+    var dt = now - lastTick;
+    if (dt < 0) dt = 0;
+    if (dt > idleMs) return +activeMs || 0;
+    return (+activeMs || 0) + dt;
+  }
+
+  global.ClatterfoxMetrics = {
+    IDLE_MS: IDLE_MS,
+    wpm: wpm,
+    rawWpm: rawWpm,
+    accuracy: accuracy,
+    addActive: addActive
+  };
+})(window);
+
+</script>
+<script>
+/* adventure.js — optional Lantern Path story for Game Mode in the regular Practice view */
+(function (global) {
+  "use strict";
+
+  var KEY = "clatterfox-adventure-v1";
+  var PLACES = [
+    { id: "gate", name: "Foxgate", need: 1 },
+    { id: "orchard", name: "Ink Orchard", need: 3 },
+    { id: "bridge", name: "Quiet Bridge", need: 6 },
+    { id: "market", name: "Lantern Market", need: 9 },
+    { id: "tower", name: "Signal Tower", need: 13 },
+    { id: "archive", name: "Night Archive", need: 18 },
+    { id: "summit", name: "Home Row Summit", need: 25 }
+  ];
+  var CAST = {
+    pip: "Pip the courier fox",
+    bramble: "Bramble the owl archivist",
+    moss: "Moss the beetle merchant",
+    reed: "Reed the bridge keeper",
+    quiet: "The Quiet Type"
+  };
+  var SCENES = [
+    { id: "s1", level: 1, place: "gate", who: "pip", title: "A lantern with no flame",
+      text: "Pip waits at Foxgate with a cold lantern. The path ahead only lights when someone types a clean line. Will you carry the first spark?",
+      choices: [{ id: "carry", label: "Carry the lantern", xp: 8 }, { id: "ask", label: "Ask Pip about the dark", xp: 4 }] },
+    { id: "s2", level: 3, place: "orchard", who: "bramble", title: "Fruit that spells itself",
+      text: "In the Ink Orchard, letters hang like fruit. Bramble says a word is ripe only when every key is steady. Pick a branch.",
+      choices: [{ id: "ripe", label: "Harvest the steady words", xp: 10 }, { id: "listen", label: "Listen to Bramble first", xp: 6 }] },
+    { id: "s3", level: 6, place: "bridge", who: "reed", title: "The bridge counts pauses",
+      text: "Reed will not lower the Quiet Bridge for hurried feet. Type the crossing phrase without rushing the rests.",
+      choices: [{ id: "cross", label: "Cross carefully", xp: 12 }, { id: "wait", label: "Wait for Reed's signal", xp: 8 }] },
+    { id: "s4", level: 9, place: "market", who: "moss", title: "A stall of spare keys",
+      text: "Moss sells spare keycaps that remember old rhythms. A fair trade is a perfect word, not a hurried one.",
+      choices: [{ id: "trade", label: "Trade a perfect word", xp: 14 }, { id: "browse", label: "Browse and keep walking", xp: 6 }] },
+    { id: "s5", level: 13, place: "tower", who: "pip", title: "The tower wants a signal",
+      text: "The Signal Tower is dark. Pip asks you to send a short message so the valley knows the path is open.",
+      choices: [{ id: "send", label: "Send the signal", xp: 16 }, { id: "repair", label: "Repair the lamp first", xp: 10 }] },
+    { id: "s6", level: 18, place: "archive", who: "bramble", title: "Pages that turn themselves",
+      text: "In the Night Archive, a page turns before you finish the line. Bramble asks whether you will follow the page or finish the sentence.",
+      choices: [{ id: "finish", label: "Finish the sentence", xp: 18 }, { id: "follow", label: "Follow the turning page", xp: 12 }] },
+    { id: "s7", level: 25, place: "summit", who: "quiet", title: "Home Row Summit",
+      text: "The Quiet Type waits at the summit, a jammed machine of old lessons. It asks for one last clean run, then it will rest.",
+      choices: [{ id: "face", label: "Face the Quiet Type", xp: 25 }, { id: "rest", label: "Rest, then type", xp: 15 }] }
+  ];
+  var BOSSES = [
+    { level: 5, name: "Ink Wisp", hp: 40, text: "steady hands keep the lantern lit across the orchard path" },
+    { level: 10, name: "Bridge Golem", hp: 55, text: "the quiet bridge opens only for careful accurate typing" },
+    { level: 15, name: "Market Mimic", hp: 70, text: "trade a perfect word and the spare keys will remember you" },
+    { level: 20, name: "Archive Shade", hp: 85, text: "finish the sentence before the page turns itself again" },
+    { level: 25, name: "The Quiet Type", hp: 100, text: "home row summit asks for one last clean and steady run" }
+  ];
+  var EVENTS = [
+    { id: "spark", title: "A spare spark", text: "A firefly drops a spark into the lantern. +6 XP." },
+    { id: "map", title: "Torn map corner", text: "You find a map corner showing the next orchard row. +4 XP." },
+    { id: "tea", title: "Moss leaves tea", text: "A warm cup waits beside the path. The next words feel lighter. +5 XP." },
+    { id: "echo", title: "Echo on the bridge", text: "Your last clean word echoes back. Reed nods once. +5 XP." }
+  ];
+
+  var bridge = null;
+  var mem = {};
+  function load() {
+    try { var raw = global.localStorage.getItem(KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+    return mem[KEY] || null;
+  }
+  function save(st) {
+    mem[KEY] = st;
+    try { global.localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function fresh() {
+    return { seen: {}, choices: {}, bosses: {}, events: 0, lastEventLesson: 0, lanterns: 0, log: [] };
+  }
+  var state = Object.assign(fresh(), load() || {});
+  state.seen = state.seen && typeof state.seen === "object" ? state.seen : {};
+  state.choices = state.choices && typeof state.choices === "object" ? state.choices : {};
+  state.bosses = state.bosses && typeof state.bosses === "object" ? state.bosses : {};
+  if (!Array.isArray(state.log)) state.log = [];
+
+  function snap() { return bridge ? bridge.get() : { enabled: false, level: 1, view: "practice", focus: false, lessons: 0 }; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function drawFox(canvas, mood) {
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var s = 4;
+    canvas.width = 18 * s; canvas.height = 18 * s;
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = "#1b2430"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    function px(x, y, c) { ctx.fillStyle = c; ctx.fillRect(x * s, y * s, s, s); }
+    var fur = "#e08a3c", dark = "#8a4b1f", cream = "#f3d7a1", eye = "#1a1a1a", glow = mood === "boss" ? "#ff6b6b" : "#7ad0ff";
+    // ears
+    px(4, 3, dark); px(5, 2, fur); px(12, 2, fur); px(13, 3, dark);
+    px(5, 3, fur); px(12, 3, fur);
+    // head
+    for (var x = 5; x <= 12; x++) for (var y = 4; y <= 9; y++) px(x, y, fur);
+    px(6, 6, eye); px(11, 6, eye);
+    px(8, 8, cream); px(9, 8, cream); px(8, 9, dark); px(9, 9, dark);
+    // body
+    for (x = 6; x <= 11; x++) for (y = 10; y <= 14; y++) px(x, y, fur);
+    px(5, 12, dark); px(12, 12, dark);
+    px(7, 15, dark); px(10, 15, dark);
+    // lantern
+    px(14, 11, glow); px(14, 12, glow); px(15, 11, "#f4e27a"); px(15, 12, "#f4e27a");
+    px(14, 10, dark); px(15, 10, dark);
+  }
+
+  function currentPlace(level) {
+    var here = PLACES[0];
+    PLACES.forEach(function (p) { if (level >= p.need) here = p; });
+    return here;
+  }
+  function pendingScene(level) {
+    for (var i = 0; i < SCENES.length; i++) {
+      if (level >= SCENES[i].level && !state.seen[SCENES[i].id]) return SCENES[i];
+    }
+    return null;
+  }
+  function pendingBoss(level) {
+    for (var i = 0; i < BOSSES.length; i++) {
+      if (level >= BOSSES[i].level && !state.bosses[BOSSES[i].name]) return BOSSES[i];
+    }
+    return null;
+  }
+
+  function ensureDom() {
+    var practice = $("view-practice");
+    if (!practice || $("adventurePanel")) return;
+    var panel = document.createElement("section");
+    panel.id = "adventurePanel";
+    panel.className = "adventure-panel";
+    panel.hidden = true;
+    panel.setAttribute("aria-label", "Lantern Path adventure");
+    panel.innerHTML = '<canvas class="adventure-art" id="adventureArt" width="72" height="72" aria-hidden="true"></canvas>' +
+      '<div><div class="adventure-kicker" id="adventureKicker">Lantern Path</div>' +
+      '<div class="adventure-title" id="adventureTitle"></div>' +
+      '<p class="adventure-text" id="adventureText"></p>' +
+      '<div class="adventure-actions" id="adventureActions"></div>' +
+      '<div class="adventure-map" id="adventureMap"></div></div>';
+    var metrics = practice.querySelector(".metrics");
+    metrics.parentNode.insertBefore(panel, metrics.nextSibling);
+    var boss = document.createElement("div");
+    boss.id = "bossBanner";
+    boss.className = "boss-banner";
+    boss.hidden = true;
+    panel.parentNode.insertBefore(boss, panel.nextSibling);
+  }
+
+  function render() {
+    ensureDom();
+    var s = snap();
+    var panel = $("adventurePanel");
+    var bossEl = $("bossBanner");
+    if (!panel) return;
+    var show = !!s.enabled && s.view === "practice" && !s.focus;
+    panel.hidden = !show;
+    if (!show) { if (bossEl) bossEl.hidden = true; return; }
+    var place = currentPlace(s.level);
+    var scene = pendingScene(s.level);
+    var boss = pendingBoss(s.level);
+    drawFox($("adventureArt"), boss ? "boss" : "ok");
+    $("adventureKicker").textContent = "Lantern Path · " + place.name;
+    if (scene) {
+      $("adventureTitle").textContent = scene.title;
+      $("adventureText").textContent = CAST[scene.who] + ": " + scene.text;
+      $("adventureActions").innerHTML = scene.choices.map(function (c) {
+        return '<button type="button" class="btn" data-scene="' + scene.id + '" data-choice="' + c.id + '">' + esc(c.label) + "</button>";
+      }).join("");
+    } else if (boss) {
+      $("adventureTitle").textContent = "Boss challenge: " + boss.name;
+      $("adventureText").textContent = "Type the challenge line in Practice. A clean finish defeats " + boss.name + ".";
+      $("adventureActions").innerHTML = '<button type="button" class="btn primary" id="btnStartBoss">Start boss line</button>';
+    } else {
+      $("adventureTitle").textContent = place.name;
+      $("adventureText").textContent = "The lantern holds " + (state.lanterns || 0) + " sparks. Keep typing clean lessons to light the next place on the path.";
+      $("adventureActions").innerHTML = "";
+    }
+    $("adventureMap").innerHTML = PLACES.map(function (p) {
+      var cls = s.level >= p.need ? (p.id === place.id ? "here" : "done") : "";
+      return '<span class="' + cls + '">' + esc(p.name) + "</span>";
+    }).join("");
+    if (bossEl) {
+      if (boss && bridge && bridge.bossActive && bridge.bossActive()) {
+        bossEl.hidden = false;
+        bossEl.textContent = "Boss: " + boss.name + " — type the challenge line. Accuracy matters more than speed.";
+      } else bossEl.hidden = true;
+    }
+  }
+
+  function onChoice(sceneId, choiceId) {
+    var scene = SCENES.filter(function (x) { return x.id === sceneId; })[0];
+    if (!scene) return;
+    var choice = scene.choices.filter(function (c) { return c.id === choiceId; })[0];
+    if (!choice) return;
+    state.seen[scene.id] = true;
+    state.choices[scene.id] = choice.id;
+    state.lanterns = (state.lanterns || 0) + 1;
+    state.log.push(scene.title + " — " + choice.label);
+    save(state);
+    if (bridge && bridge.award) bridge.award(choice.xp);
+    if (bridge && bridge.toast) bridge.toast(choice.label + " · +" + choice.xp + " XP");
+    render();
+  }
+
+  function maybeEvent(lessonCount) {
+    var s = snap();
+    if (!s.enabled || s.focus) return;
+    if (lessonCount - (state.lastEventLesson || 0) < 3) return;
+    if (Math.random() > 0.45) return;
+    var ev = EVENTS[state.events % EVENTS.length];
+    state.events++;
+    state.lastEventLesson = lessonCount;
+    state.lanterns = (state.lanterns || 0) + 1;
+    save(state);
+    if (bridge && bridge.award) bridge.award(5);
+    if (bridge && bridge.toast) bridge.toast(ev.title + ": " + ev.text);
+    render();
+  }
+
+  function startBoss() {
+    var s = snap();
+    var boss = pendingBoss(s.level);
+    if (!boss || !bridge || !bridge.startBoss) return;
+    bridge.startBoss(boss);
+    render();
+  }
+
+  function bossWon(name) {
+    if (!name) return;
+    state.bosses[name] = true;
+    state.lanterns = (state.lanterns || 0) + 2;
+    save(state);
+    if (bridge && bridge.award) bridge.award(30);
+    if (bridge && bridge.toast) bridge.toast("Boss defeated: " + name + " · +30 XP");
+    render();
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "btnStartBoss") { startBoss(); return; }
+    var scene = t.getAttribute && t.getAttribute("data-scene");
+    var choice = t.getAttribute && t.getAttribute("data-choice");
+    if (scene && choice) onChoice(scene, choice);
+  });
+
+  global.ClatterfoxAdventure = {
+    init: function (b) { bridge = b || {}; ensureDom(); render(); },
+    render: render,
+    event: function (type, data) {
+      if (type === "progress" || type === "level" || type === "view" || type === "sync") render();
+      if (type === "finish") maybeEvent((data && data.lessons) || snap().lessons || 0);
+      if (type === "bossWon") bossWon(data && data.name);
+      if (type === "reset") { state = fresh(); save(state); render(); }
+    },
+    pendingBoss: function () { return pendingBoss(snap().level); },
+    state: function () { return JSON.parse(JSON.stringify(state)); }
+  };
+})(window);
+
+</script>
+<script>
+/* tutorial.js — opt-in Learn the terminal lessons */
+(function (global) {
+  "use strict";
+  var KEY = "clatterfox-term-tutorial";
+  var STEPS = [
+    { id: "pwd", title: "Where am I?", teach: "pwd prints your current directory. Type pwd and press Enter.", expect: /^pwd$/ },
+    { id: "ls", title: "List files", teach: "ls lists files. Try ls -la to include hidden files.", expect: /^ls(\s+-la)?$/ },
+    { id: "cd", title: "Move around", teach: "cd Documents moves into Documents. Then type pwd.", expect: /^(cd\s+Documents|pwd)$/, need: ["cd Documents", "pwd"] },
+    { id: "mkdir", title: "Make a folder", teach: "mkdir practice creates a folder named practice.", expect: /^mkdir\s+practice$/ },
+    { id: "touch", title: "Make a file", teach: "touch practice/notes.txt creates an empty file.", expect: /^touch\s+practice\/notes\.txt$/ },
+    { id: "echo", title: "Write text", teach: "echo hello > practice/notes.txt writes text into the file.", expect: /^echo\s+hello\s+>\s*practice\/notes\.txt$/ },
+    { id: "cat", title: "Read a file", teach: "cat practice/notes.txt prints the file.", expect: /^cat\s+practice\/notes\.txt$/ },
+    { id: "grep", title: "Search text", teach: "grep hello practice/notes.txt finds the word hello.", expect: /^grep\s+hello\s+practice\/notes\.txt$/ },
+    { id: "pipe", title: "Pipes", teach: "A pipe sends output into another command. Try: cat Documents/jokes.txt | grep keyboard", expect: /^cat\s+Documents\/jokes\.txt\s*\|\s*grep\s+keyboard$/ },
+    { id: "hist", title: "History", teach: "history shows commands you already typed. Up arrow recalls them.", expect: /^history$/ },
+    { id: "man", title: "Manual pages", teach: "man ls explains a command. help lists every command.", expect: /^(man\s+ls|help)$/ },
+    { id: "git", title: "Git status", teach: "git status shows the fictional repository state.", expect: /^git\s+status$/ }
+  ];
+  var bridge = null;
+  function load() {
+    try { return JSON.parse(global.localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function save(st) { try { global.localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var state = Object.assign({ step: 0, done: false, seen: {} }, load());
+  function $(id) { return document.getElementById(id); }
+  function enabled() { return !!(bridge && bridge.enabled && bridge.enabled()); }
+
+  function ensure() {
+    var view = $("view-terminal");
+    if (!view || $("termTutor")) return;
+    var box = document.createElement("div");
+    box.id = "termTutor";
+    box.className = "term-tutor";
+    box.hidden = true;
+    box.innerHTML = '<div class="tutor-progress" id="tutorProgress"></div><h3 id="tutorTitle"></h3><p id="tutorTeach"></p><p class="hint">This tutorial uses the real ClatterfoxOS terminal. Everything stays simulated and offline.</p>';
+    view.insertBefore(box, view.firstChild);
+  }
+  function render() {
+    ensure();
+    var box = $("termTutor");
+    if (!box) return;
+    var on = enabled();
+    box.hidden = !on;
+    if (!on) return;
+    if (state.done || state.step >= STEPS.length) {
+      $("tutorProgress").textContent = "Tutorial complete";
+      $("tutorTitle").textContent = "You can use a terminal";
+      $("tutorTeach").textContent = "You practiced pwd, ls, cd, files, grep, pipes, history, man, and git status. Type help to keep exploring.";
+      return;
+    }
+    var s = STEPS[state.step];
+    $("tutorProgress").textContent = "Lesson " + (state.step + 1) + " of " + STEPS.length;
+    $("tutorTitle").textContent = s.title;
+    $("tutorTeach").innerHTML = s.teach.replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function onCommand(line) {
+    if (!enabled() || state.done) return;
+    var s = STEPS[state.step];
+    if (!s) return;
+    var cmd = String(line || "").trim();
+    var ok = s.expect.test(cmd);
+    if (s.need) {
+      state.seen[s.id] = state.seen[s.id] || [];
+      if (s.need.indexOf(cmd) >= 0 && state.seen[s.id].indexOf(cmd) < 0) state.seen[s.id].push(cmd);
+      ok = s.need.every(function (n) { return state.seen[s.id].indexOf(n) >= 0; });
+    }
+    if (!ok) return;
+    state.step++;
+    if (state.step >= STEPS.length) state.done = true;
+    save(state);
+    render();
+  }
+  global.ClatterfoxTutorial = {
+    init: function (b) { bridge = b || {}; render(); },
+    render: render,
+    onCommand: onCommand,
+    reset: function () { state = { step: 0, done: false, seen: {} }; save(state); render(); },
+    state: function () { return { step: state.step, done: !!state.done, total: STEPS.length }; }
+  };
+})(window);
+
+</script>
+<script>
 /* app.js — UI wiring, lesson flow, typing test, profile analytics, persistence, sound */
 (function () {
   "use strict";
@@ -15069,8 +16293,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     showKeyboard: true,
     fingerColors: true,
     heatmap: false,
-    sound: true,
-    soundProfile: "synth-mechanical",
+    sound: false,
+    soundProfile: "mv-mxblue",
     errorSound: "synth-thud",
     soundVolume: 0.7,
     theme: "light",
@@ -15091,8 +16315,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     codeProject: "all",
     testBookId: "all",
     testCodeProject: "all",
-    midiEnabled: false,
-    midiSong: "lofi",
+    midiEnabled: true,
+    midiSong: "pd-gymnopedie",
     midiSync: "wpm",
     midiVolume: 0.55,
     fxEnabled: false,
@@ -15105,7 +16329,11 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     gameModeEnabled: false,
     focusMode: false,
     focusTheme: "vscode",
-    boxLayouts: null
+    boxLayouts: null,
+    skillLevel: 0,
+    manualLetters: false,
+    letterSet: "enitrl",
+    learnTerminal: false
   };
 
   var TYPING_FONTS = {
@@ -15898,7 +17126,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
       b.addEventListener("click", function () { inspectedKey = ch; renderCurrentKey(); markInspected(); focusTyping(); });
       bar.appendChild(b);
     });
-    $("keysCount").textContent = model.unlockedCount + "/26 unlocked · target " + settings.targetWpm + " WPM";
+    var stage = settings.numbers ? "numbers" : settings.punctuation ? "punctuation" : settings.capitals ? "capitals" : "letters";
+    $("keysCount").textContent = E.unlockedLetters(model).length + "/26 unlocked · " + stage + " · target " + settings.targetWpm + " WPM";
     renderCurrentKey();
   }
   function markInspected() {
@@ -15945,9 +17174,11 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
 
   // ---------- typing input (practice) ----------
   function addActive(now) {
-    if (lesson.lastTick) {
+    var M = window.ClatterfoxMetrics;
+    if (M) lesson.activeMs = M.addActive(lesson.activeMs, lesson.lastTick, now, M.IDLE_MS);
+    else if (lesson.lastTick) {
       var dt = now - lesson.lastTick;
-      lesson.activeMs += Math.min(dt, E.MAX_INTERVAL);
+      if (dt <= 5000) lesson.activeMs += dt;
     }
     lesson.lastTick = now;
   }
@@ -15968,7 +17199,7 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     lesson.keystrokes++;
 
     if (ch === expected) {
-      lesson.status[lesson.pos] = lesson.errorPending ? 2 : 1;
+      lesson.status[lesson.pos] = 1;
       if (/[a-zA-Z]/.test(expected) && !lesson.errorPending) {
         E.recordHit(model, expected, interval);
       }
@@ -16051,8 +17282,9 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     var correct = 0;
     for (var i = 0; i < lesson.text.length; i++) if (lesson.status[i] === 1) correct++;
     var ms = Math.max(lesson.activeMs, 1000);
-    var wpm = (correct / 5) / (ms / 60000);
-    var acc = lesson.keystrokes ? 100 * (lesson.keystrokes - lesson.errors) / lesson.keystrokes : 100;
+    var M = window.ClatterfoxMetrics;
+    var wpm = M ? M.wpm(correct, ms) : (correct / 5) / (ms / 60000);
+    var acc = M ? M.accuracy(lesson.keystrokes, lesson.errors) : (lesson.keystrokes ? 100 * (lesson.keystrokes - lesson.errors) / lesson.keystrokes : 100);
     var score = Math.round(wpm * (acc / 100) * (acc / 100) * 10);
     var rec = {
       t: Date.now(),
@@ -16079,6 +17311,11 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     var unlocked = E.maybeUnlock(model, settings.targetWpm);
     gameFinish(rec, unlocked);
     loreEvent("finish", rec);
+    if (window._cfBoss && rec.accuracy >= 90) {
+      var won = window._cfBoss;
+      window._cfBoss = null;
+      if (window.ClatterfoxAdventure) window.ClatterfoxAdventure.event("bossWon", { name: won.name });
+    }
     saveStore();
     KB.highlightNext(null);
     renderKeysBar();
@@ -16299,7 +17536,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     var text = buildTestText();
     test = {
       text: text, pos: 0, status: new Array(text.length).fill(0), auto: new Array(text.length).fill(false), errorPending: false,
-      startedAt: 0, keystrokes: 0, errors: 0, finished: false, extraTyped: 0
+      startedAt: 0, keystrokes: 0, errors: 0, finished: false, extraTyped: 0,
+      activeMs: 0, lastTick: 0
     };
     $("testResult").hidden = true;
     var ts = $("testSource");
@@ -16326,9 +17564,17 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
   function testElapsedMs() {
     if (!test || !test.startedAt) return 0;
     var m = TEST_MODES[settings.testMode];
-    var e = (test.finished && test.endedAt ? test.endedAt : performance.now()) - test.startedAt;
-    if (m.secs) e = Math.min(e, m.secs * 1000);
-    return Math.max(0, e);
+    if (m.secs) {
+      var e = (test.finished && test.endedAt ? test.endedAt : performance.now()) - test.startedAt;
+      return Math.max(0, Math.min(e, m.secs * 1000));
+    }
+    var now = test.finished && test.endedAt ? test.endedAt : performance.now();
+    var active = test.activeMs || 0;
+    if (!test.finished && test.lastTick) {
+      var M = window.ClatterfoxMetrics;
+      active = M ? M.addActive(active, test.lastTick, now, M.IDLE_MS) : active + Math.min(now - test.lastTick, 5000);
+    }
+    return Math.max(0, active);
   }
 
   function testCounts() {
@@ -16368,11 +17614,15 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     autoHideSidebar();
     var expected = test.text[test.pos];
     if (expected == null) return;
-    if (!test.startedAt) test.startedAt = performance.now();
+    var nowT = performance.now();
+    if (!test.startedAt) test.startedAt = nowT;
+    if (window.ClatterfoxMetrics) test.activeMs = window.ClatterfoxMetrics.addActive(test.activeMs || 0, test.lastTick, nowT, window.ClatterfoxMetrics.IDLE_MS);
+    else if (test.lastTick && nowT - test.lastTick <= 5000) test.activeMs = (test.activeMs || 0) + (nowT - test.lastTick);
+    test.lastTick = nowT;
     test.keystrokes++;
     var gameBefore = test.pos;
     if (ch === expected) {
-      test.status[test.pos] = test.errorPending ? 2 : 1;
+      test.status[test.pos] = 1;
       test.errorPending = false;
       test.pos++;
       if (expected === "\n") skipIndent(test);
@@ -16858,7 +18108,7 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
       "pd-moonlight": "Ludwig van Beethoven · MIDI: Mutopia Project, CC BY-SA 2.5",
       "pd-invention-1": "Johann Sebastian Bach · MIDI: Mutopia Project, CC BY-SA 3.0",
       "pd-minuet-g": "Johann Sebastian Bach (attr.) · MIDI: Mutopia Project, PD",
-      "pd-gymnopedie": "Erik Satie · MIDI: Hyacinth, PD",
+      "pd-gymnopedie": "Erik Satie · MIDI: Mutopia Project (Evin Robertson), PD",
       "pd-ogive": "Erik Satie · MIDI: David Cooke, PD",
       "pd-mazurka": "Frédéric Chopin · MIDI: Michael Bednarek, CC0",
       "pd-scarborough": "Traditional · MIDI: Peter Gerloff, CC0",
@@ -16891,8 +18141,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
       cg.appendChild(co);
       sel.appendChild(cg);
     }
-    if (cur === "custom" && !st.customMeta) settings.midiSong = "lofi";
-    if (cur !== "custom" && !MIDI.songs.some(function (s) { return s.id === settings.midiSong; })) settings.midiSong = "lofi";
+    if (cur === "custom" && !st.customMeta) settings.midiSong = "pd-gymnopedie";
+    if (cur !== "custom" && !MIDI.songs.some(function (s) { return s.id === settings.midiSong; })) settings.midiSong = "pd-gymnopedie";
     sel.value = settings.midiSong;
   }
 
@@ -16969,6 +18219,76 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     if ($("uploadTextField")) $("uploadTextField").style.display = settings.mode === "upload" ? "" : "none";
   }
 
+
+  var SKILL_LEVELS = [
+    { id: 0, name: "Beginner", letters: 6, capitals: false, punctuation: false, hint: "Beginner matches the original trainer: start with six letters and unlock the rest as your speed grows." },
+    { id: 1, name: "Intermediate", letters: 13, capitals: false, punctuation: false, hint: "Intermediate starts with the first 13 letters, mapped to the same unlock order as the progress bar." },
+    { id: 2, name: "Knows all letters", letters: 26, capitals: true, punctuation: false, hint: "Every letter is available. Practice moves on to capital letters." },
+    { id: 3, name: "Proficient", letters: 26, capitals: true, punctuation: true, hint: "Every letter is available, with capitals and punctuation in the lessons." },
+    { id: 4, name: "Advanced", letters: 26, capitals: true, punctuation: true, hint: "Full letter, capital, and punctuation practice. Turn on Numbers when you want the optional number-row stage." }
+  ];
+  function skillInfo(level) {
+    level = Math.max(0, Math.min(4, level | 0));
+    return SKILL_LEVELS[level];
+  }
+  function currentLetterSet() {
+    if (settings.manualLetters && settings.letterSet) return String(settings.letterSet).toLowerCase().replace(/[^a-z]/g, "");
+    return E.unlockedLetters(model).join("");
+  }
+  function applyLetterModel() {
+    if (settings.manualLetters) {
+      E.setUnlockedSet(model, String(settings.letterSet || "enitrl").split(""));
+    } else if (model.unlockedSet) {
+      model.unlockedCount = Math.max(model.unlockedCount, model.unlockedSet.length);
+      model.unlockedSet = null;
+    }
+  }
+  function applySkillLevel(level, fromSlider) {
+    var info = skillInfo(level);
+    settings.skillLevel = info.id;
+    if (!settings.manualLetters) {
+      E.raiseUnlockedFloor(model, info.letters);
+      if (info.letters >= 26) {
+        model.unlockedCount = 26;
+        model.unlockedSet = null;
+      }
+    }
+    if (fromSlider) {
+      if (info.capitals) settings.capitals = true;
+      if (info.punctuation) settings.punctuation = true;
+    }
+  }
+  function renderLetterPicker() {
+    var box = $("letterPicker");
+    if (!box) return;
+    var on = !!settings.manualLetters;
+    box.hidden = !on;
+    if ($("letterPickerActions")) $("letterPickerActions").hidden = !on;
+    if (!on) return;
+    var set = currentLetterSet();
+    box.innerHTML = "";
+    "abcdefghijklmnopqrstuvwxyz".split("").forEach(function (ch) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ch.toUpperCase();
+      b.className = set.indexOf(ch) >= 0 ? "on" : "";
+      b.setAttribute("aria-pressed", set.indexOf(ch) >= 0 ? "true" : "false");
+      b.addEventListener("click", function () {
+        var cur = currentLetterSet().split("");
+        var i = cur.indexOf(ch);
+        if (i >= 0) {
+          if (cur.length <= 2) { toast("Keep at least two letters unlocked"); return; }
+          cur.splice(i, 1);
+        } else cur.push(ch);
+        settings.letterSet = cur.join("");
+        settings.manualLetters = true;
+        applyLetterModel();
+        settingsChanged(true);
+      });
+      box.appendChild(b);
+    });
+  }
+
   function syncSettingsUI() {
     $("sTarget").value = settings.targetWpm; $("sTargetOut").textContent = settings.targetWpm + " WPM";
     $("sLength").value = settings.lessonLength; $("sLengthOut").textContent = settings.lessonLength + " words";
@@ -16979,6 +18299,11 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     $("sCapitals").checked = settings.capitals;
     $("sPunct").checked = settings.punctuation;
     $("sNumbers").checked = !!settings.numbers;
+    if ($("sSkill")) { $("sSkill").value = String(settings.skillLevel | 0); $("sSkillOut").textContent = skillInfo(settings.skillLevel).name; }
+    if ($("sSkillHint")) $("sSkillHint").textContent = skillInfo(settings.skillLevel).hint;
+    if ($("sManualLetters")) $("sManualLetters").checked = !!settings.manualLetters;
+    if ($("sLearnTerminal")) $("sLearnTerminal").checked = !!settings.learnTerminal;
+    renderLetterPicker();
     $("sLayout").value = settings.layout;
     $("sShowKb").checked = settings.showKeyboard;
     $("sFingers").checked = settings.fingerColors;
@@ -17081,6 +18406,31 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     $("sCapitals").addEventListener("change", function () { settings.capitals = this.checked; settingsChanged(false); regenIfIdle(); });
     $("sPunct").addEventListener("change", function () { settings.punctuation = this.checked; settingsChanged(false); regenIfIdle(); });
     $("sNumbers").addEventListener("change", function () { settings.numbers = this.checked; settingsChanged(false); regenIfIdle(); });
+    if ($("sSkill")) $("sSkill").addEventListener("input", function () {
+      applySkillLevel(+this.value, true);
+      settings.manualLetters = false;
+      applyLetterModel();
+      settingsChanged(true);
+    });
+    if ($("sManualLetters")) $("sManualLetters").addEventListener("change", function () {
+      settings.manualLetters = this.checked;
+      if (settings.manualLetters) settings.letterSet = currentLetterSet() || "enitrl";
+      applyLetterModel();
+      settingsChanged(true);
+    });
+    if ($("btnLettersAll")) $("btnLettersAll").addEventListener("click", function () {
+      settings.manualLetters = true; settings.letterSet = "abcdefghijklmnopqrstuvwxyz";
+      applyLetterModel(); settingsChanged(true);
+    });
+    if ($("btnLettersHome")) $("btnLettersHome").addEventListener("click", function () {
+      settings.manualLetters = true; settings.letterSet = "asdfghjkl";
+      applyLetterModel(); settingsChanged(true);
+    });
+    if ($("sLearnTerminal")) $("sLearnTerminal").addEventListener("change", function () {
+      settings.learnTerminal = this.checked;
+      settingsChanged(false);
+      if (window.ClatterfoxTutorial) window.ClatterfoxTutorial.render();
+    });
     $("sLayout").addEventListener("change", function () { settings.layout = this.value; settingsChanged(false); });
     $("sShowKb").addEventListener("change", function () { settings.showKeyboard = this.checked; settingsChanged(false); });
     $("sFingers").addEventListener("change", function () { settings.fingerColors = this.checked; settingsChanged(false); });
@@ -17690,6 +19040,10 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
   }
   var game = cleanGame(saved.game);
   settings.gameModeEnabled = settings.gameModeEnabled === true;
+  settings.skillLevel = Math.max(0, Math.min(4, settings.skillLevel | 0));
+  settings.manualLetters = settings.manualLetters === true;
+  settings.learnTerminal = settings.learnTerminal === true;
+  if (typeof settings.letterSet !== "string" || !settings.letterSet) settings.letterSet = "enitrl";
 
   function gameLevel() {
     var lv = 1;
@@ -17730,6 +19084,7 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
       if (s.group === "anthem") return 5;
       if (s.group === "modern" || s.group === "game") return 4;
       if (s.group === "classical-more" || s.group === "rag-march") return 3;
+      if (value === "pd-gymnopedie") return 1;
       if (s.group === "pd") return 3;
       if (value === "lofi" || value === "folk" || value === "ambient") return 1;
       if (value === "classical") return 3;
@@ -17881,6 +19236,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
   }
   function loreEvent(type, data) {
     if (window.ClatterfoxLore) window.ClatterfoxLore.event(type, data);
+    if (window.ClatterfoxAdventure) window.ClatterfoxAdventure.event(type, data);
+    if (window.ClatterfoxTutorial && (type === "progress" || type === "sync")) window.ClatterfoxTutorial.render();
   }
   var gameUiReady = false;
   function syncGameUI() {
@@ -18159,6 +19516,15 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     var warm = function () { SND.preload(settings.soundProfile); SND.preload(settings.errorSound); document.removeEventListener("keydown", warm, true); document.removeEventListener("pointerdown", warm, true); };
     document.addEventListener("keydown", warm, true);
     document.addEventListener("pointerdown", warm, true);
+    var unlockAudio = function () {
+      if (MIDI && settings.midiEnabled) {
+        try { MIDI.configure({ enabled: true, songId: settings.midiSong, syncMode: settings.midiSync, volume: settings.midiVolume }); } catch (e) {}
+      }
+      document.removeEventListener("keydown", unlockAudio, true);
+      document.removeEventListener("pointerdown", unlockAudio, true);
+    };
+    document.addEventListener("keydown", unlockAudio, true);
+    document.addEventListener("pointerdown", unlockAudio, true);
     applyKeyboardSettings();
     lastLesson = lessons.length ? lessons[lessons.length - 1] : null;
 
@@ -18193,6 +19559,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
       if (window.confirm("Reset all typing progress? This cannot be undone.")) {
         model = E.createModel(null);
         model.targetWpm = settings.targetWpm;
+        applySkillLevel(settings.skillLevel || 0, false);
+        applyLetterModel();
         lessons = [];
         daily = {};
         tests = [];
@@ -18210,6 +19578,8 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     bindTest();
 
     initGameMode();
+    applySkillLevel(settings.skillLevel || 0, false);
+    applyLetterModel();
     newLesson();
     initMovableBoxes();
     applyBoxSize();
@@ -18221,6 +19591,44 @@ window.ClatterfoxDancerSprites = {"px-disco":{"name":"Disco Dancer","title":"Dan
     window.addEventListener("resize", function () { if (currentView === "profile") renderProfile(); scrollCaretIntoView(); });
 
     setInterval(function () { if (lesson && lesson.startedAt && !lesson.finished && currentView === "practice") updateMetrics(); }, 500);
+
+    if (window.ClatterfoxAdventure) window.ClatterfoxAdventure.init({
+      get: function () {
+        return {
+          enabled: !!settings.gameModeEnabled,
+          level: gameLevel(),
+          view: currentView,
+          focus: !!(settings.focusMode || (window.ClatterfoxFocus && window.ClatterfoxFocus.isActive && window.ClatterfoxFocus.isActive())),
+          lessons: lessons.length
+        };
+      },
+      award: function (n) { awardGameXp(n, true); },
+      toast: function (msg) { toast(msg, true); },
+      startBoss: function (boss) {
+        if (!boss) return;
+        window._cfBoss = boss;
+        if (lesson) {
+          lesson.text = boss.text;
+          lesson.pos = 0;
+          lesson.status = new Array(lesson.text.length).fill(0);
+          lesson.auto = new Array(lesson.text.length).fill(false);
+          lesson.errorPending = false;
+          lesson.startedAt = null;
+          lesson.finished = false;
+          lesson.keystrokes = 0;
+          lesson.errors = 0;
+          lesson.activeMs = 0;
+          lesson.lastTick = 0;
+          renderLesson(); updateNextKey(); updateMetrics();
+        }
+        toast("Boss challenge: " + boss.name, true);
+        if (window.ClatterfoxAdventure) window.ClatterfoxAdventure.render();
+      },
+      bossActive: function () { return !!window._cfBoss; }
+    });
+    if (window.ClatterfoxTutorial) window.ClatterfoxTutorial.init({
+      enabled: function () { return !!settings.learnTerminal; }
+    });
 
     if (window.ClatterfoxLore) window.ClatterfoxLore.init({
       get: function () {

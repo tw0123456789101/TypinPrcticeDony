@@ -37,7 +37,7 @@ Every bundled third-party asset was checked against its original source before r
 
 ## Notes
 
-Some anthems are hosted on Wikimedia Commons under country-specific public-domain tags; those tags are noted in the credits. Bundled assets licensed under GPL-2.0, GPL-3.0, and CC BY-SA remain under those licenses.
+Some anthems are hosted on Wikimedia Commons under country-specific public-domain tags; those tags are noted in the credits. Bundled assets licensed under GPL-2.0, GPL-3.0, and CC BY-SA remain under those licenses. The CC BY 4.0 license text for the Mechvibes keyboard packs is in licenses/CC-BY-4.0.txt.
 
 ## Status of every kept asset
 
@@ -60,7 +60,7 @@ Some anthems are hosted on Wikimedia Commons under country-specific public-domai
 | Moonlight Sonata | Classics (Public Domain & Open Licensed) | FIX | Corrected from Public Domain to CC BY-SA 2.5 |
 | Invention No. 1 | Classics (Public Domain & Open Licensed) | FIX | Corrected from Public Domain to CC BY-SA 3.0 |
 | Minuet in G | Classics (Public Domain & Open Licensed) | OK |  |
-| Gymnopédie No. 1 | Classics (Public Domain & Open Licensed) | OK |  |
+| Gymnopédie No. 1 | Classics (Public Domain & Open Licensed) | FIX | Replaced the eight-bar Wikimedia MIDI with the full Mutopia Project public-domain MIDI by Evin Robertson |
 | Ogive No. 1 | Classics (Public Domain & Open Licensed) | FIX | Sequencer corrected to David Cooke |
 | Mazurka Op. 6 No. 1 | Classics (Public Domain & Open Licensed) | OK |  |
 | Scarborough Fair | Classics (Public Domain & Open Licensed) | OK |  |
