@@ -37,7 +37,7 @@ Every bundled third-party asset was checked against its original source before r
 
 ## Notes
 
-Some anthems are hosted on Wikimedia Commons under country-specific public-domain tags; those tags are noted in the credits. Bundled assets licensed under GPL-2.0, GPL-3.0, and CC BY-SA remain under those licenses.
+Some anthems are hosted on Wikimedia Commons under country-specific public-domain tags; those tags are noted in the credits. Bundled assets licensed under GPL-2.0, GPL-3.0, and CC BY-SA remain under those licenses. The CC BY 4.0 license text for the Mechvibes keyboard packs is in licenses/CC-BY-4.0.txt.
 
 ## Status of every kept asset
 
@@ -59,8 +59,8 @@ Some anthems are hosted on Wikimedia Commons under country-specific public-domai
 | Turkish March | Classics (Public Domain & Open Licensed) | OK |  |
 | Moonlight Sonata | Classics (Public Domain & Open Licensed) | FIX | Corrected from Public Domain to CC BY-SA 2.5 |
 | Invention No. 1 | Classics (Public Domain & Open Licensed) | FIX | Corrected from Public Domain to CC BY-SA 3.0 |
-| Minuet in G | Classics (Public Domain & Open Licensed) | OK |  |
-| Gymnopédie No. 1 | Classics (Public Domain & Open Licensed) | OK |  |
+| Minuet in G | Classics (Public Domain & Open Licensed) | FIX | Unfolded repeats so the bundled MIDI is the full piece |
+| Gymnopédie No. 1 | Classics (Public Domain & Open Licensed) | FIX | Unfolded repeats from the Mutopia LilyPond source and set playback to quarter note = 72 |
 | Ogive No. 1 | Classics (Public Domain & Open Licensed) | FIX | Sequencer corrected to David Cooke |
 | Mazurka Op. 6 No. 1 | Classics (Public Domain & Open Licensed) | OK |  |
 | Scarborough Fair | Classics (Public Domain & Open Licensed) | OK |  |
@@ -158,6 +158,19 @@ Some anthems are hosted on Wikimedia Commons under country-specific public-domai
 | Cherry MX Black (ABS) | Recorded keyboard packs (9) | FIX | Re-credited to Mechvibes under CC BY 4.0 |
 | Cherry MX Black (PBT) | Recorded keyboard packs (9) | FIX | Re-credited to Mechvibes under CC BY 4.0 |
 | Cherry MX Blue (PBT) | Recorded keyboard packs (9) | FIX | Re-credited to Mechvibes under CC BY 4.0 |
+| Gymnopédie No. 2 | Classics | OK | Mutopia Project, Evin Robertson, public domain |
+| Gymnopédie No. 3 | Classics | OK | Mutopia Project, Evin Robertson, public domain |
+| Gnossienne No. 1 | Classics | OK | Mutopia Project, Knute Snortum, CC BY-SA 4.0 |
+| Nocturne Op. 9 No. 2 | More classical | OK | Mutopia Project, Renato Biolcati Rinaldi, CC BY-SA 3.0 |
+| Canon in D | More classical | OK | Mutopia Project, CC BY 3.0 |
+| The Easy Winners | Ragtime | OK | Mutopia Project, Tom Harke, public domain |
+| Elite Syncopations | Ragtime | OK | Mutopia Project, Benjamin Bloomfield, public domain |
+| Cherry MX Brown (ABS) | Recorded keyboard packs | OK | Mechvibes, Hai Nguyen, CC BY 4.0 |
+| Cherry MX Red (ABS) | Recorded keyboard packs | OK | Mechvibes, Hai Nguyen, CC BY 4.0 |
+| Topre Purple Hybrid (PBT) | Recorded keyboard packs | OK | Mechvibes, Hai Nguyen, CC BY 4.0 |
+| Oreo Switch | Recorded keyboard packs | OK | Mechvibes, Hai Nguyen, CC BY 4.0 |
+| Crystal Purple Switch | Recorded keyboard packs | OK | Mechvibes, Hai Nguyen, CC BY 4.0 |
+| Spanish, French, German, Portuguese, and Italian practice words | Word lists | OK | FrequencyWords by Hermit Dave, CC BY-SA 4.0 |
 | Monkeytype Triangle (error2) | Recorded error sounds (2) | FIX | Original author credited; GPL-3.0 text added |
 | Monkeytype Square (error3) | Recorded error sounds (2) | FIX | Original author credited; GPL-3.0 text added |
 | Fart Sounds (Poot & Ripper Board) (small fart) | Funny / Meme Keystroke Sounds and Funny / Heckler Error Sounds | OK |  |
@@ -197,20 +210,6 @@ Some anthems are hosted on Wikimedia Commons under country-specific public-domai
 | Whoopee Cushion | Funny / Meme Keystroke Sounds and Funny / Heckler Error Sounds | OK |  |
 | Cartoon Banana Slip | Funny / Meme Keystroke Sounds and Funny / Heckler Error Sounds | OK |  |
 | Fail Foghorn | Funny / Meme Keystroke Sounds and Funny / Heckler Error Sounds | OK |  |
-| Chips & Crackers Crunch (Various Chip Crunches) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Chips & Crackers Crunch (Bite potato chips) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Chips & Crackers Crunch (Eating a cracker (Mouth open)) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Autumn Leaves Crunch (Crunchy Footsteps On Leaves) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Autumn Leaves Crunch (Footsteps_Leaves_Stereo) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Autumn Leaves Crunch (CrunchingThroughLeaves) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Snapping Sticks & Twigs (few small branches snapping, close up, high frequency,H6) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Snapping Sticks & Twigs (twig snap) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Snapping Sticks & Twigs (branch breaking forest twig snap crunch) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Snapping Sticks & Twigs (Real Foley SFX: 20 recorded sounds) | Crunchy ASMR (Recorded Audio) | FIX | Requested attribution added |
-| Snapping Sticks & Twigs (Dried branches) | Crunchy ASMR (Recorded Audio) | OK |  |
-| Gravel & Snow Crunch (Walking on gravel (Gravity Sound)) | Crunchy ASMR (Recorded Audio) | FIX | Upstream source added |
-| Gravel & Snow Crunch (Crunchy Snow Walking Sound Effect) | Crunchy ASMR (Recorded Audio) | FIX | License corrected to upstream CC BY 4.0 |
-| Gravel & Snow Crunch (Walking on snow sound) | Crunchy ASMR (Recorded Audio) | OK |  |
 | 8-Bit Hit / Hurt | Video Game Error Sounds (CC0 / CC-BY) | OK |  |
 | Retro Game Over Sting | Video Game Error Sounds (CC0 / CC-BY) | FIX | Requested attribution added |
 | Arcade Wrong Buzzer | Video Game Error Sounds (CC0 / CC-BY) | OK |  |
@@ -219,40 +218,6 @@ Some anthems are hosted on Wikimedia Commons under country-specific public-domai
 | Sci-Fi Computer Glitch | Video Game Error Sounds (CC0 / CC-BY) | OK |  |
 | Boss Hit / Low HP Warning | Video Game Error Sounds (CC0 / CC-BY) | OK |  |
 | Retro Lose Life | Video Game Error Sounds (CC0 / CC-BY) | OK |  |
-| Wet Mud & Clay Squish (25 CC0 mud sfx) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Wet Mud & Clay Squish (LIQImpt_clay soft slaps_Funky Audio_FASS) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Wet Mud & Clay Squish (Mud Squelch Footsteps) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Slime & Goo Splat (Gel Squelches) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Slime & Goo Splat (squishing gel between hands) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Slime & Goo Splat (Disgusting Slop) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Wet Hand & Skin Slaps (Wet_Slaps) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Wet Hand & Skin Slaps (Slaps) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Wet Hand & Skin Slaps (Touching Wet Skin) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Wet Hand & Skin Slaps (Super Foley Pack) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Puddle Splash & Wet Squelch (puddlewalk) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Puddle Splash & Wet Squelch (Fast Wet Footsteps in Small Shower Cabin) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Puddle Splash & Wet Squelch (squelching) | Wet & Slappy ASMR (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 1 (120 ms): Nya) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 2 (150 ms): "Nya!" Cute Anime Neko (Cat Girl) Voice Sound Effect [Voiced By DarkNightPrincess]) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 3 (140 ms): japanese - yay!) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 4 (110 ms): giggle10) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 5 (90 ms): cutie laugh) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 6 (160 ms): Cute Anime Girl "Wow" Sound Effect) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 7 (130 ms): hai/yes 2) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Keystroke clip 8 (145 ms): hello!) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Space/Enter/Backspace clip 1 (230 ms): yatta) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Anime Kawaii Voice Blips (Space/Enter/Backspace clip 2 (210 ms): japanese - cute2) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 1 (100 ms): cartoon_wink_magic_sparkle) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 2 (120 ms): Magic Wand Glitter) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 3 (110 ms): Music box note) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 4 (80 ms): Small Bell #2) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 5 (130 ms): Crystal Twinkle) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 6 (125 ms): Magic Spell Fairy Dust) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 7 (115 ms): cf_FX_batch_jingle_glock_N--kloing) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Keystroke clip 8 (90 ms): Magic mallet) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Space/Enter/Backspace clip 1 (190 ms): Magic mallet) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Space/Enter/Backspace clip 2 (200 ms): Crystal Twinkle) | Anime & Kawaii (Recorded Audio) | OK |  |
-| Magical Girl Sparkle & Chimes (Space/Enter/Backspace clip 2 (200 ms): Music box note) | Anime & Kawaii (Recorded Audio) | OK |  |
 | ENABLE1 word list | Word List, Public-Domain Books & Open-Source Code | FIX | Selection rebuilt from ENABLE1 |
 | Word frequency ranking | Word List, Public-Domain Books & Open-Source Code | FIX | New CC BY 3.0 ranking source |
 | The Adventures of Sherlock Holmes | Public-domain books | OK |  |

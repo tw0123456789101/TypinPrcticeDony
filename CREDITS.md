@@ -32,12 +32,20 @@ Built-in grooves, synthesized sounds, and other unlisted art and text were creat
 | Turkish March | Composer: Wolfgang Amadeus Mozart; MIDI: Mutopia Project (Rune Zedeler and Chris Sawer) | <https://commons.wikimedia.org/wiki/File:Rondo_Alla_Turka.mid> | Public Domain | Classical. Wikimedia Commons. Original MIDI file embedded. |
 | Moonlight Sonata | Composer: Ludwig van Beethoven; MIDI: Mutopia Project (typesetter Stewart Holmes) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276> | CC BY-SA 2.5 | Romantic. Mutopia Project. Original MIDI file (also hosted on Wikimedia Commons) embedded. |
 | Invention No. 1 | Composer: Johann Sebastian Bach; MIDI: Mutopia Project (typesetter jeff covey) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=40> | CC BY-SA 3.0 | Baroque. Mutopia Project. Original MIDI file (also hosted on Wikimedia Commons) embedded. |
-| Minuet in G | Composer: Johann Sebastian Bach (attr.); MIDI: Mutopia Project (Allen Garvin) | <https://commons.wikimedia.org/wiki/File:Bach_-_Minuet_in_G_Major.mid> | Public Domain | Baroque. Wikimedia Commons. Original MIDI file embedded. |
-| Gymnopédie No. 1 | Composer: Erik Satie; MIDI: Hyacinth | <https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_1_first_eight_bars.mid> | Public Domain | Impressionist. Wikimedia Commons. First eight bars. |
+| Minuet in G | Composer: Johann Sebastian Bach (attr.); MIDI: Mutopia Project (Allen Garvin) | <https://commons.wikimedia.org/wiki/File:Bach_-_Minuet_in_G_Major.mid> | Public Domain | Baroque. Mutopia Project source mirrored on Wikimedia Commons. Repeats unfolded from the Mutopia LilyPond file for full-length playback. |
+| Gymnopédie No. 1 | Composer: Erik Satie; MIDI: Mutopia Project (Evin Robertson) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37> | Public Domain | Impressionist. Mutopia Project. Repeats unfolded from the public-domain LilyPond source. Playback tempo set to quarter note = 72 because the published MIDI used LilyPond's default 60 and Satie printed no metronome mark. |
 | Ogive No. 1 | Composer: Erik Satie; MIDI: David Cooke | <https://commons.wikimedia.org/wiki/File:Erik_Satie_-_Ogive_No.1.mid> | Public Domain | Impressionist. Wikimedia Commons. Original MIDI file embedded. |
 | Mazurka Op. 6 No. 1 | Composer: Frédéric Chopin; MIDI: Michael Bednarek | <https://commons.wikimedia.org/wiki/File:Chopin,_Mazurkas,_Op._6,_No._1.mid> | CC0 1.0 | Romantic. Wikimedia Commons. Original MIDI file embedded. |
 | Scarborough Fair | Composer: Traditional English; MIDI: Peter Gerloff (Rabanus Flavus) | <https://commons.wikimedia.org/wiki/File:Scarborough_Fair_(ballad).mid> | CC0 1.0 | Folk. Wikimedia Commons. Original MIDI file embedded. |
 | Yankee Doodle | Composer: Traditional American; MIDI: Peter Gerloff (Rabanus Flavus) | <https://commons.wikimedia.org/wiki/File:Yankee_Doodle_(pg).mid> | CC0 1.0 | Folk. Wikimedia Commons. Original MIDI file embedded. |
+
+| Gymnopédie No. 2 | Composer: Erik Satie; MIDI: Mutopia Project (Evin Robertson) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=38> | Public Domain | Impressionist. Mutopia Project. Playback tempo set to quarter note = 72 because the source has no metronome mark. |
+| Gymnopédie No. 3 | Composer: Erik Satie; MIDI: Mutopia Project (Evin Robertson) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=39> | Public Domain | Impressionist. Mutopia Project. Playback tempo set to quarter note = 72 because the source has no metronome mark. |
+| Gnossienne No. 1 | Composer: Erik Satie; MIDI: Mutopia Project (Knute Snortum) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2035> | CC BY-SA 4.0 | Impressionist. Mutopia Project. Repeats unfolded for playback. |
+| Nocturne Op. 9 No. 2 | Composer: Frédéric Chopin; MIDI: Mutopia Project (Renato Biolcati Rinaldi) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1590> | CC BY-SA 3.0 | Romantic. Mutopia Project. Original MIDI file embedded. |
+| Canon in D | Composer: Johann Pachelbel; MIDI: Mutopia Project; arrangement source: Jim Paterson | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1700> | CC BY 3.0 | Baroque. Mutopia Project. Original MIDI file embedded. |
+| The Easy Winners | Composer: Scott Joplin; MIDI: Mutopia Project (Tom Harke) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=352> | Public Domain | Ragtime. Mutopia Project. Playback tempo set to quarter note = 100 because the score says only "Not fast" and the published MIDI used LilyPond's default 60. |
+| Elite Syncopations | Composer: Scott Joplin; MIDI: Mutopia Project (Benjamin Bloomfield) | <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1540> | Public Domain | Ragtime. Mutopia Project. Repeats unfolded; playback tempo set to quarter note = 100 because the published MIDI used LilyPond's default 60. |
 
 ## National Anthems (Public Domain)
 
@@ -147,7 +155,7 @@ Built-in grooves, synthesized sounds, and other unlisted art and text were creat
 | Violet Battle Mage | MoikMellah | <https://opengameart.org/content/mv-platformer-female-32x64> | CC0 | MV Platformer Female (32x64). OpenGameArt. Frames extracted, cropped, resized, and repacked for this app. Includes a mirrored walking sequence. |
 | Steel Valkyrie | MoikMellah | <https://opengameart.org/content/mv-platformer-female-32x64> | CC0 | MV Platformer Female (32x64). OpenGameArt. Frames extracted, cropped, resized, and repacked for this app. Includes a mirrored walking sequence. |
 
-## Recorded keyboard packs (9)
+## Recorded keyboard packs
 
 | Asset | Author | Source URL | License | Notes |
 |---|---|---|---|---|
@@ -161,6 +169,11 @@ Built-in grooves, synthesized sounds, and other unlisted art and text were creat
 | Cherry MX Black (ABS) | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/cherrymx-black-abs> | CC BY 4.0 | Mechvibes cherrymx-black-abs. GitHub. Excerpted, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
 | Cherry MX Black (PBT) | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/cherrymx-black-pbt> | CC BY 4.0 | Mechvibes cherrymx-black-pbt. GitHub. Excerpted, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
 | Cherry MX Blue (PBT) | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/cherrymx-blue-pbt> | CC BY 4.0 | Mechvibes cherrymx-blue-pbt. GitHub. Excerpted, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
+| Cherry MX Brown (ABS) | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/cherrymx-brown-abs> | CC BY 4.0 | Mechvibes cherrymx-brown-abs. GitHub. Press and release slices, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
+| Cherry MX Red (ABS) | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/cherrymx-red-abs> | CC BY 4.0 | Mechvibes cherrymx-red-abs. GitHub. Press and release slices, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
+| Topre Purple Hybrid (PBT) | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/topre-purple-hybrid-pbt> | CC BY 4.0 | Mechvibes topre-purple-hybrid-pbt. GitHub. Press and release slices, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
+| Oreo Switch | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/eg-oreo> | CC BY 4.0 | Mechvibes eg-oreo. GitHub. Press and release slices, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
+| Crystal Purple Switch | Hai Nguyen (Mechvibes) | <https://github.com/hainguyents13/mechvibes/tree/main/soundpacks/keyboard/eg-crystal-purple> | CC BY 4.0 | Mechvibes eg-crystal-purple. GitHub. Press and release slices, trimmed, normalized, and converted to mono MP3. Keyboard sounds from Mechvibes (https://mechvibes.com). |
 
 ## Recorded error sounds (2)
 
@@ -211,88 +224,13 @@ Built-in grooves, synthesized sounds, and other unlisted art and text were creat
 | Cartoon Banana Slip | A_kn | <https://freesound.org/people/A_kn/sounds/711794/> | CC0 1.0 | Awawawaw - cartoon-like slip vocal sfx. Freesound. |
 | Fail Foghorn | Elwood P. Dowd | <https://commons.wikimedia.org/wiki/File:Original_foghorn_at_East_Brother_Island_Lighthouse.ogg> | CC0 | Original foghorn at East Brother Island Lighthouse.ogg. Wikimedia Commons. |
 
-## Crunchy ASMR (Recorded Audio)
-
-| Asset | Author | Source URL | License | Notes |
-|---|---|---|---|---|
-| Chips & Crackers Crunch | Robo9418 | <https://freesound.org/people/Robo9418/sounds/863548/> | CC0 1.0 | Various Chip Crunches. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Chips & Crackers Crunch | sammy214 | <https://freesound.org/people/sammy214/sounds/316926/> | CC0 1.0 | Bite potato chips. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Chips & Crackers Crunch | Rudmer_Rotteveel | <https://freesound.org/people/Rudmer_Rotteveel/sounds/364923/> | CC0 1.0 | Eating a cracker (Mouth open). Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Autumn Leaves Crunch | lolamadeus | <https://freesound.org/people/lolamadeus/sounds/179339/> | CC0 1.0 | Crunchy Footsteps On Leaves.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Autumn Leaves Crunch | Nox_Sound | <https://freesound.org/people/Nox_Sound/sounds/496420/> | CC0 1.0 | Footsteps_Leaves_Stereo.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Autumn Leaves Crunch | ahill86 | <https://freesound.org/people/ahill86/sounds/207125/> | CC0 1.0 | CrunchingThroughLeaves.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Snapping Sticks & Twigs | Bini_trns | <https://freesound.org/people/Bini_trns/sounds/354103/> | CC0 1.0 | few small branches snapping, close up, high frequency,H6.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Snapping Sticks & Twigs | mrjingles | <https://freesound.org/people/mrjingles/sounds/17184/> | CC0 1.0 | twig snap.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Snapping Sticks & Twigs | kyles | <https://freesound.org/people/kyles/sounds/452570/> | CC0 1.0 | branch breaking forest twig snap crunch.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Snapping Sticks & Twigs | DailySounds | <https://opengameart.org/content/real-foley-sfx-20-recorded-sounds> | CC BY 4.0 | Real Foley SFX: 20 recorded sounds. OpenGameArt. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. Attribution: Sound effects by DailySounds (dailysounds.org). |
-| Snapping Sticks & Twigs | Vrymaa | <https://freesound.org/people/Vrymaa/sounds/734627/> | CC0 1.0 | Dried branches. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Gravel & Snow Crunch | Gravity Sound | <https://commons.wikimedia.org/wiki/File:Walking_on_gravel_(Gravity_Sound).mp3> | CC BY 4.0 | Walking on gravel (Gravity Sound).mp3. Wikimedia Commons. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. Creator site: https://www.gravitysound.studio/. |
-| Gravel & Snow Crunch | Spanac (Free Sounds Library) | <https://www.freesoundslibrary.com/crunchy-snow-walking-sound-effect/> | CC BY 4.0 | Crunchy Snow Walking Sound Effect. Free Sounds Library. Copy taken from Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Crunchy_Snow_Walking_Sound_Effect_-_Human_Sounds.opus). Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Gravel & Snow Crunch | IgnasD | <https://opengameart.org/content/walking-on-snow-sound> | CC0 1.0 | Walking on snow sound. OpenGameArt. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-
-## Video Game Error Sounds (CC0 / CC-BY)
-
-| Asset | Author | Source URL | License | Notes |
-|---|---|---|---|---|
-| 8-Bit Hit / Hurt | Baŝto | <https://opengameart.org/content/nes-sounds> | CC0 1.0 | NES Sounds — hurt.ogg. OpenGameArt. Trimmed, normalized, faded, and converted to mono MP3. |
-| Retro Game Over Sting | Little Robot Sound Factory | <https://opengameart.org/content/8-bit-sound-effects-library> | CC BY 3.0 | 8-Bit Sound Effects Library — Jingle_Lose_01.wav. OpenGameArt. Trimmed, normalized, faded, and converted to mono MP3. Attribution: Little Robot Sound Factory, www.littlerobotsoundfactory.com. |
-| Arcade Wrong Buzzer | Qvantor | <https://freesound.org/people/Qvantor/sounds/878325/> | CC0 1.0 | 8-Bit Error Buzz. Freesound. Trimmed, normalized, faded, and converted to mono MP3. |
-| RPG Shield Break / Miss | rubberduck | <https://opengameart.org/content/80-cc0-rpg-sfx> | CC0 1.0 | 80 CC0 RPG SFX — metal_02.ogg, stones_01.ogg. OpenGameArt. Combined with another clip from this collection, trimmed, normalized, faded, and converted to mono MP3. |
-| Retro Pixel Fall | shiru8bit | <https://opengameart.org/content/nes-8-bit-sound-effects> | CC0 1.0 | NES 8-bit sound effects — 16_falling.wav. OpenGameArt. Trimmed, normalized, faded, and converted to mono MP3. |
-| Sci-Fi Computer Glitch | thehorriblejoke | <https://freesound.org/people/thehorriblejoke/sounds/505751/> | CC0 1.0 | Computer Breaking Sound. Freesound. Trimmed, normalized, faded, and converted to mono MP3. |
-| Boss Hit / Low HP Warning | Juhani Junkala (SubspaceAudio) | <https://opengameart.org/content/512-sound-effects-8-bit-style> | CC0 1.0 | 512 Sound Effects (8-bit style) — sfx_sounds_impact1.wav, sfx_lowhealth_alarmloop5.wav. OpenGameArt. Combined with another clip from this collection, trimmed, normalized, faded, and converted to mono MP3. |
-| Retro Lose Life | alanmcki | <https://freesound.org/people/alanmcki/sounds/400581/> | CC BY 4.0 | Retro arcade video game descending, lose life tone. Freesound. Trimmed, normalized, faded, and converted to mono MP3. |
-
-## Wet & Slappy ASMR (Recorded Audio)
-
-| Asset | Author | Source URL | License | Notes |
-|---|---|---|---|---|
-| Wet Mud & Clay Squish | rubberduck | <https://opengameart.org/content/25-cc0-mud-sfx> | CC0 1.0 | 25 CC0 mud sfx. OpenGameArt. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Wet Mud & Clay Squish | Funky_Audio | <https://freesound.org/people/Funky_Audio/sounds/696020/> | CC0 1.0 | LIQImpt_clay soft slaps_Funky Audio_FASS.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Wet Mud & Clay Squish | Motion_S | <https://freesound.org/people/Motion_S/sounds/221762/> | CC BY 4.0 | Mud Squelch Footsteps.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Slime & Goo Splat | mincedbeats | <https://freesound.org/people/mincedbeats/sounds/593990/> | CC0 1.0 | Gel Squelches.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Slime & Goo Splat | breadparticles | <https://freesound.org/people/breadparticles/sounds/575333/> | CC0 1.0 | squishing gel between hands. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Slime & Goo Splat | Ighuaran | <https://freesound.org/people/Ighuaran/sounds/116426/> | CC BY 4.0 | Disgusting Slop.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Wet Hand & Skin Slaps | HerbertBoland | <https://freesound.org/people/HerbertBoland/sounds/104686/> | CC BY 4.0 | Wet_Slaps.mp3. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Wet Hand & Skin Slaps | Rodzuz | <https://freesound.org/people/Rodzuz/sounds/393899/> | CC0 1.0 | Slaps. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Wet Hand & Skin Slaps | Sheyvan | <https://freesound.org/people/Sheyvan/sounds/521007/> | CC0 1.0 | Touching Wet Skin. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Wet Hand & Skin Slaps | dklon | <https://opengameart.org/content/super-foley-pack> | CC BY 3.0 | Super Foley Pack. OpenGameArt. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Puddle Splash & Wet Squelch | j1987 | <https://freesound.org/people/j1987/sounds/106395/> | CC0 1.0 | puddlewalk.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Puddle Splash & Wet Squelch | RutgerMuller | <https://freesound.org/people/RutgerMuller/sounds/51148/> | CC0 1.0 | Fast Wet Footsteps in Small Shower Cabin.wav. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-| Puddle Splash & Wet Squelch | tiddles451 | <https://freesound.org/people/tiddles451/sounds/547446/> | CC0 1.0 | squelching.mp3. Freesound. Trimmed into short keystroke slices, filtered, normalized, faded, and converted to mono MP3. |
-
-## Anime & Kawaii (Recorded Audio)
-
-| Asset | Author | Source URL | License | Notes |
-|---|---|---|---|---|
-| Anime Kawaii Voice Blips | Mike_bes | <https://freesound.org/people/Mike_bes/sounds/336012/> | CC0 1.0 | Keystroke clip 1 (120 ms): Nya.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | DarkNightPrincess | <https://freesound.org/people/DarkNightPrincess/sounds/625317/> | CC0 1.0 | Keystroke clip 2 (150 ms): "Nya!" Cute Anime Neko (Cat Girl) Voice Sound Effect [Voiced By DarkNightPrincess]. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Reitanna | <https://freesound.org/people/Reitanna/sounds/235053/> | CC0 1.0 | Keystroke clip 3 (140 ms): japanese - yay!.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Reitanna | <https://freesound.org/people/Reitanna/sounds/343984/> | CC0 1.0 | Keystroke clip 4 (110 ms): giggle10.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Reitanna | <https://freesound.org/people/Reitanna/sounds/323704/> | CC0 1.0 | Keystroke clip 5 (90 ms): cutie laugh.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | DarkNightPrincess | <https://freesound.org/people/DarkNightPrincess/sounds/658569/> | CC0 1.0 | Keystroke clip 6 (160 ms): Cute Anime Girl "Wow" Sound Effect. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Alivvie | <https://freesound.org/people/Alivvie/sounds/323194/> | CC0 1.0 | Keystroke clip 7 (130 ms): hai/yes 2. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Reitanna | <https://freesound.org/people/Reitanna/sounds/323701/> | CC0 1.0 | Keystroke clip 8 (145 ms): hello!.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Alivvie | <https://freesound.org/people/Alivvie/sounds/323202/> | CC0 1.0 | Space/Enter/Backspace clip 1 (230 ms): yatta. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Anime Kawaii Voice Blips | Reitanna | <https://freesound.org/people/Reitanna/sounds/235089/> | CC0 1.0 | Space/Enter/Backspace clip 2 (210 ms): japanese - cute2.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | MLaudio | <https://freesound.org/people/MLaudio/sounds/511485/> | CC0 1.0 | Keystroke clip 1 (100 ms): cartoon_wink_magic_sparkle.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | qubodup | <https://freesound.org/people/qubodup/sounds/211624/> | CC0 1.0 | Keystroke clip 2 (120 ms): Magic Wand Glitter. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | thomasjaunism | <https://freesound.org/people/thomasjaunism/sounds/218459/> | CC0 1.0 | Keystroke clip 3 (110 ms): Music box note. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | steffcaffrey | <https://freesound.org/people/steffcaffrey/sounds/452379/> | CC0 1.0 | Keystroke clip 4 (80 ms): Small Bell #2. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | LaurenPonder | <https://freesound.org/people/LaurenPonder/sounds/639429/> | CC0 1.0 | Keystroke clip 5 (130 ms): Crystal Twinkle. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | zazz.sound.design | <https://freesound.org/people/zazz.sound.design/sounds/683323/> | CC0 1.0 | Keystroke clip 6 (125 ms): Magic Spell Fairy Dust. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | cfork | <https://freesound.org/people/cfork/sounds/26875/> | CC BY 4.0 | Keystroke clip 7 (115 ms): cf_FX_batch_jingle_glock_N--kloing.aif. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | Hotlavaman | <https://freesound.org/people/Hotlavaman/sounds/349201/> | CC0 1.0 | Keystroke clip 8 (90 ms): Magic mallet.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | Hotlavaman | <https://freesound.org/people/Hotlavaman/sounds/349201/> | CC0 1.0 | Space/Enter/Backspace clip 1 (190 ms): Magic mallet.wav. Freesound. Trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | LaurenPonder | <https://freesound.org/people/LaurenPonder/sounds/639429/> | CC0 1.0 | Space/Enter/Backspace clip 2 (200 ms): Crystal Twinkle. Freesound. Layered with another recording, trimmed, filtered, normalized, faded, and converted to mono MP3. |
-| Magical Girl Sparkle & Chimes | thomasjaunism | <https://freesound.org/people/thomasjaunism/sounds/218459/> | CC0 1.0 | Space/Enter/Backspace clip 2 (200 ms): Music box note. Freesound. Layered with another recording, trimmed, filtered, normalized, faded, and converted to mono MP3. |
-
 ## Word List, Public-Domain Books & Open-Source Code
 
 | Asset | Author | Source URL | License | Notes |
 |---|---|---|---|---|
 | ENABLE1 word list | Alan Beale | <https://github.com/dolph/dictionary/blob/master/enable1.txt> | Public Domain | Enhanced North American Benchmark Lexicon. Source of the 5,982 practice words and the one-hand word lists. The original public-domain declaration is in https://github.com/BartMassey/wordlists/blob/main/README-enable2k.txt. |
 | Word frequency ranking | orgtre, derived from the Google Books Ngram Corpus | <https://github.com/orgtre/google-books-ngram-frequency> | CC BY 3.0 | Google Books n-gram frequency lists (English and English Fiction 1-grams). Used only to choose and order common ENABLE1 words; the frequency data itself is not included. |
+| Spanish, French, German, Portuguese, and Italian practice words | Hermit Dave (FrequencyWords), from OPUS OpenSubtitles 2018 | <https://github.com/hermitdave/FrequencyWords> | CC BY-SA 4.0 | The 1,600 most frequent single words in each language, filtered to that language's letters. Derived lists remain CC BY-SA 4.0. |
 
 ## Public-domain books
 
