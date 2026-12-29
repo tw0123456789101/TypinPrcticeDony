@@ -23,7 +23,7 @@ await page.waitForFunction(() => window.ClatterfoxApp && window.ClatterfoxMetric
 
 const defaults = await page.evaluate(() => window.ClatterfoxApp.getState().settings);
 if (defaults.sound !== true) throw new Error("sound should be on by default");
-if (defaults.soundProfile !== "mv-mxblue") throw new Error("default pack should be mv-mxblue");
+if (defaults.soundProfile !== "synth-pentatonic") throw new Error("default pack should be Pentatonic Scale");
 if (defaults.midiEnabled !== false) throw new Error("MIDI should be off by default");
 if (defaults.midiDancerEnabled !== false) throw new Error("dancing buddy should be off by default");
 if (defaults.theme !== "espresso") throw new Error("theme should be Coffeehouse Espresso");

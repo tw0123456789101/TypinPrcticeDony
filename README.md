@@ -26,7 +26,7 @@ You can fork this repository and make your own version under the MIT license. Pl
 - **On-screen keyboard** with finger colors, a speed heatmap, and layouts for US and UK QWERTY, German QWERTZ, French AZERTY, Spanish, Latin American, Nordic, Dvorak, Colemak, Colemak-DH, and Workman.
 - **Sounds:** synthesized and recorded keyboard packs, plus error sounds ranging from a soft thud to a sad trombone.
 - **MIDI music** that follows your typing speed. Music and the dancing buddy are off on a fresh profile. Gymnopédie No. 1 is the selected song when music is turned on.
-- **Keystroke sounds** on by default with the Cherry MX Blue pack. A fresh profile also uses the Coffeehouse Espresso theme, a 30-word lesson, and a 50 WPM target.
+- **Keystroke sounds** on by default with the built-in Pentatonic Scale pack. A fresh profile also uses the Coffeehouse Espresso theme, a 30-word lesson, and a 50 WPM target.
 - **Interface language:** Settings can switch the menus, settings, help headings, game-mode story, and terminal tutorial among English, Spanish, French, German, Portuguese, and Italian. Those translations were machine/AI-produced. English is the default.
 - **Themes:** 35 color themes plus custom colors.
 - **Focus Mode:** a distraction-free view with 20 editor and terminal looks.
