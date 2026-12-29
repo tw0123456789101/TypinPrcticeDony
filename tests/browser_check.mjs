@@ -22,12 +22,27 @@ await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForFunction(() => window.ClatterfoxApp && window.ClatterfoxMetrics && window.ClatterfoxAdventure);
 
 const defaults = await page.evaluate(() => window.ClatterfoxApp.getState().settings);
-if (defaults.sound !== false) throw new Error("sound should be off by default");
+if (defaults.sound !== true) throw new Error("sound should be on by default");
 if (defaults.soundProfile !== "mv-mxblue") throw new Error("default pack should be mv-mxblue");
-if (defaults.midiEnabled !== true) throw new Error("MIDI should be on by default");
+if (defaults.midiEnabled !== false) throw new Error("MIDI should be off by default");
+if (defaults.midiDancerEnabled !== false) throw new Error("dancing buddy should be off by default");
+if (defaults.theme !== "espresso") throw new Error("theme should be Coffeehouse Espresso");
+if (defaults.showKeyboard !== true || defaults.fingerColors !== true || defaults.heatmap !== true) throw new Error("keyboard overlays should be on");
+if (defaults.lessonLength !== 30) throw new Error("lesson length should be 30");
+if (defaults.targetWpm !== 50) throw new Error("target speed should be 50");
+if (defaults.uiLang !== "en" || defaults.practiceLang !== "en") throw new Error("language should default to English");
 if (defaults.midiSong !== "pd-gymnopedie") throw new Error("default song should be Gymnopedie");
 if (defaults.midiSync !== "wpm") throw new Error("WPM sync should be default");
 if (defaults.skillLevel !== 0) throw new Error("skill should start at beginner");
+
+const gym = await page.evaluate(() => window.ClatterfoxMidi.inspectSong("pd-gymnopedie"));
+if (!gym || gym.baseBpm !== 72) throw new Error("Gymnopedie base tempo should be 72, got " + (gym && gym.baseBpm));
+if (!gym || gym.totalBeats < 200) throw new Error("Gymnopedie should be full length");
+const packs = await page.evaluate(() => window.ClatterfoxSounds.recorded.map((p) => p.id));
+for (const id of ["mv-mxred", "mv-mxbrown-abs", "mv-topre", "mv-oreo", "mv-crystal"]) {
+  if (!packs.includes(id)) throw new Error("missing pack " + id);
+}
+if (packs.some((id) => id.startsWith("crunch-") || id.startsWith("wet-") || id.startsWith("kawaii-"))) throw new Error("removed packs still present");
 
 const views = ["practice", "test", "profile", "terminal", "settings", "help"];
 for (const v of views) {
@@ -95,6 +110,18 @@ const metrics = await page.evaluate(() => ({
 if (Math.round(metrics.wpm) !== 10) throw new Error("wpm formula mismatch");
 if (metrics.acc !== 80) throw new Error("accuracy formula mismatch");
 if (metrics.idle !== 1000) throw new Error("idle pause not ignored");
+
+await page.evaluate(() => window.ClatterfoxApp.showView("settings"));
+await page.select("#sLayout", "qwertz");
+const zLabel = await page.$eval('#keyboard .kb-key[data-phys="y"]', (el) => el.dataset.char);
+if (zLabel !== "z") throw new Error("QWERTZ should put z on the qwerty y key, got " + zLabel);
+await page.select("#sUiLang", "es");
+const nav = await page.$eval('.nav-btn[data-view="practice"] span[data-i18n="practice"]', (el) => el.textContent);
+if (nav !== "Práctica") throw new Error("Spanish UI label missing: " + nav);
+await page.select("#sPracticeLang", "es");
+await page.evaluate(() => window.ClatterfoxApp.showView("practice"));
+const lesson = await page.evaluate(() => window.ClatterfoxApp.getState().lessonText);
+if (!lesson) throw new Error("practice lesson missing after language change");
 
 if (errors.length) throw new Error("console errors:\n" + errors.join("\n"));
 console.log("browser checks passed");
