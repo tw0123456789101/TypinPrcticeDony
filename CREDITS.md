@@ -282,6 +282,7 @@ Built-in grooves, synthesized sounds, and other unlisted art and text were creat
 | DM Mono | The DM Mono Project Authors | <https://github.com/googlefonts/dm-mono> | SIL OFL 1.1 | Copyright 2020 The DM Mono Project Authors. |
 | Crimson Text | The Crimson Text Project Authors | <https://github.com/googlefonts/Crimson> | SIL OFL 1.1 | Copyright 2010 The Crimson Text Project Authors. |
 | Victor Mono | The Victor Mono Project Authors | <https://github.com/rubjo/victor-mono-font> | SIL OFL 1.1 | Copyright 2023 The Victor Mono Project Authors. |
+| OpenDyslexic | Abbie Gonzalez | <https://opendyslexic.org/> | SIL OFL 1.1 | Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es), with Reserved Font Name OpenDyslexic. Also <https://github.com/antijingoist/opendyslexic>. Bundled locally (fonts/) for the dyslexia-friendly font option. Regular and Bold, unmodified. |
 
 ## Terminal ASCII Art
 

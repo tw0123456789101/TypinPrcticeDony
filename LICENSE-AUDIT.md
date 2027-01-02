@@ -30,6 +30,7 @@ Every bundled third-party asset was checked against its original source before r
 - **MIDI:** Moonlight Sonata is CC BY-SA 2.5 and Invention No. 1 is CC BY-SA 3.0 at Mutopia, not public domain. Ogive No. 1 now credits David Cooke. Other MIDI credits gained the requested names or notices.
 - **Sprites and other sounds:** missing requested attributions were added. The Warped Caves sprite is CC0, and one snow sound now uses its creator's CC BY 4.0 license.
 - **Fonts:** all nine embedded fonts, including the previously missing Victor Mono, now carry copyright notices and the SIL OFL 1.1 text.
+- **OpenDyslexic:** added later for the dyslexia-friendly font option. Bundled under SIL OFL 1.1 with Abbie Gonzalez credited in CREDITS.md and in the app.
 - **Words:** a new set of 5,982 ENABLE1 words was chosen using a CC BY 3.0 frequency ranking. The one-hand lists were rebuilt to match.
 - **Code samples:** copyright notices and the GPL-2.0 and PSF license texts were added, and the Apollo code credits its digitization.
 - **Terminal art:** cowsay and sl now carry their credits and license notices.
@@ -251,6 +252,7 @@ Some anthems are hosted on Wikimedia Commons under country-specific public-domai
 | DM Mono | Fonts | FIX | Attribution and license notice added |
 | Crimson Text | Fonts | FIX | Attribution and license notice added |
 | Victor Mono | Fonts | FIX | Attribution and license notice added |
+| OpenDyslexic | Fonts | OK | Abbie Gonzalez, SIL OFL 1.1, bundled for the accessibility font option |
 | cowsay cow and Tux | Terminal ASCII Art | FIX | Attribution and license notice added |
 | sl steam locomotive | Terminal ASCII Art | FIX | Attribution and license notice added |
 | Dracula (Color palette inspiration) | Color Schemes | FIX | Attribution and license notice added |

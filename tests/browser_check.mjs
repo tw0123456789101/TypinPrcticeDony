@@ -34,6 +34,9 @@ if (defaults.uiLang !== "en" || defaults.practiceLang !== "en") throw new Error(
 if (defaults.midiSong !== "pd-gymnopedie") throw new Error("default song should be Gymnopedie");
 if (defaults.midiSync !== "wpm") throw new Error("WPM sync should be default");
 if (defaults.skillLevel !== 0) throw new Error("skill should start at beginner");
+if (defaults.dyslexiaFont !== false) throw new Error("dyslexia font should be off by default");
+if (defaults.strongContrast !== false) throw new Error("stronger high contrast should be off by default");
+if (defaults.reducedMotion !== "auto") throw new Error("reduced motion should follow the OS by default");
 
 const gym = await page.evaluate(() => window.ClatterfoxMidi.inspectSong("pd-gymnopedie"));
 if (!gym || gym.baseBpm !== 72) throw new Error("Gymnopedie base tempo should be 72, got " + (gym && gym.baseBpm));
@@ -52,6 +55,36 @@ for (const v of views) {
 }
 
 await page.evaluate(() => window.ClatterfoxApp.showView("settings"));
+const firstSettings = await page.$eval("#view-settings", (el) => el.firstElementChild && el.firstElementChild.id);
+if (firstSettings !== "a11ySettings") throw new Error("Accessibility should be the first Settings section, got " + firstSettings);
+async function setCheck(id, on) {
+  await page.$eval("#" + id, (el, value) => {
+    el.checked = value;
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }, on);
+}
+await setCheck("sDyslexiaFont", true);
+await setCheck("sStrongContrast", true);
+await setCheck("sReducedMotion", true);
+const a11yOn = await page.evaluate(() => ({
+  dyslexia: document.documentElement.classList.contains("dyslexia-font"),
+  contrast: document.documentElement.classList.contains("a11y-contrast"),
+  motion: document.documentElement.classList.contains("reduce-motion"),
+  font: getComputedStyle(document.body).fontFamily,
+  text: getComputedStyle(document.documentElement).getPropertyValue("--text").trim(),
+  bg: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(),
+  settings: window.ClatterfoxApp.getState().settings
+}));
+if (!a11yOn.dyslexia || !/OpenDyslexic/i.test(a11yOn.font)) throw new Error("dyslexia font did not apply");
+if (!a11yOn.contrast || a11yOn.text !== "#ffffff" || a11yOn.bg !== "#000000") throw new Error("stronger contrast did not apply");
+if (!a11yOn.motion || a11yOn.settings.reducedMotion !== "on") throw new Error("reduced motion override failed");
+await setCheck("sDyslexiaFont", false);
+await setCheck("sStrongContrast", false);
+await page.$eval("#sReducedMotionAuto", (el) => el.click());
+const restored = await page.evaluate(() => window.ClatterfoxApp.getState().settings);
+if (restored.dyslexiaFont || restored.strongContrast || restored.reducedMotion !== "auto") {
+  throw new Error("accessibility defaults were not restored after the toggle check");
+}
 for (const level of [0, 1, 2, 3, 4]) {
   await page.$eval("#sSkill", (el, lv) => {
     el.value = String(lv);

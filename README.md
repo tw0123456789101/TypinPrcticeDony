@@ -28,6 +28,7 @@ You can fork this repository and make your own version under the MIT license. Pl
 - **MIDI music** that follows your typing speed. Music and the dancing buddy are off on a fresh profile. Gymnopédie No. 1 is the selected song when music is turned on.
 - **Keystroke sounds** on by default with the built-in Pentatonic Scale pack. A fresh profile also uses the Coffeehouse Espresso theme, a 30-word lesson, and a 50 WPM target.
 - **Interface language:** Settings can switch the menus, settings, help headings, game-mode story, and terminal tutorial among English, Spanish, French, German, Portuguese, and Italian. Those translations were machine/AI-produced. English is the default.
+- **Accessibility:** Settings opens with an Accessibility section for a dyslexia-friendly OpenDyslexic font, reduced motion, and stronger high contrast. Reduced motion follows the computer’s reduce-motion setting until you change it. An Accessibility button stays visible so these options can be reached without opening Settings.
 - **Themes:** 35 color themes plus custom colors.
 - **Focus Mode:** a distraction-free view with 20 editor and terminal looks.
 - **ClatterfoxOS Terminal:** a pretend Linux terminal full of commands and easter eggs, plus an optional Learn the terminal tutorial.
